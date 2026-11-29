@@ -12,8 +12,6 @@ internal class Fahrlehrer
     }
 
     public string Name { get; set; }
-    public DateTimeOffset Geburtsdatum { get; set; }
-    public string Telefon { get; set; }
     public List<string> Kategorien { get; set; } = new List<string>();
 
     public int Stundenansatz

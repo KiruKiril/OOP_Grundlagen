@@ -39,6 +39,7 @@ internal class Aufgabe2
 
         if (fehlt.Count == 0)
         {
+            Console.WriteLine($"  E-Mail: {schueler.Email}");
             Console.WriteLine("  Angaben vollständig, Anmeldung kann abgeschlossen werden.");
             return;
         }

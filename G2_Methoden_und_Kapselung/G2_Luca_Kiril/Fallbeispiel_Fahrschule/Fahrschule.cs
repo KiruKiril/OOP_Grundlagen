@@ -7,14 +7,12 @@ internal class Fahrschule
     private readonly List<Fahrzeug> fahrzeuge = new List<Fahrzeug>();
     private readonly List<Fahrstunde> stundenplan = new List<Fahrstunde>();
 
-    public Fahrschule(string name, string adresse)
+    public Fahrschule(string name)
     {
         Name = name;
-        Adresse = adresse;
     }
 
     public string Name { get; private set; }
-    public string Adresse { get; private set; }
 
     public int AnzahlSchueler
     {
