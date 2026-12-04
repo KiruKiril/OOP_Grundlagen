@@ -4,9 +4,6 @@
         <OutputType>Exe</OutputType>
         <TargetFramework>net10.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
-        <!-- Bewusst deaktiviert: sonst warnt der Compiler bei jedem Feld und
-             jeder Eigenschaft vom Typ string, die keinen Startwert hat. Diese
-             Warnungen sind kein Pruefungsstoff und lenken nur ab. -->
         <Nullable>disable</Nullable>
     </PropertyGroup>
 
