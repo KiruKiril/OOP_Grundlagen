@@ -36,10 +36,12 @@ internal class Program
     
     static void Aufgabe1Btest()
     {
-        Geraet g1 = new Geraet();
-        g1.Seriennummer = "SN-001";
-        g1.Hersteller = "Bosch";
-        g1.Baujahr = 2020;
+        Geraet g1 = new Geraet
+        {
+            Seriennummer = "SN-001",
+            Hersteller = "Bosch",
+            Baujahr = 2020
+        };
         
         Geraet g2 = new Geraet
         {
