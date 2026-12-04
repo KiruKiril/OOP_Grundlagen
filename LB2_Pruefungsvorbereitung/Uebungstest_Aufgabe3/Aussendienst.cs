@@ -1,19 +1,18 @@
 namespace Uebungstest_Aufgabe3;
 
-internal class Aussendienst : Mitarbeiter
+// TODO: Von Mitarbeiter erben (Vererbung mit ":"-Syntax).
+internal class Aussendienst
 {
-    private readonly int _gefahreneKm;
-    private readonly decimal _kmPauschale;
+    // TODO: zwei private Felder: int _gefahreneKm, decimal _kmPauschale.
 
-    public Aussendienst(string personalnummer, string name, decimal grundlohn, int gefahreneKm, decimal kmPauschale)
-        : base(personalnummer, name, grundlohn)
-    {
-        _gefahreneKm = gefahreneKm;
-        _kmPauschale = kmPauschale;
-    }
+    // TODO: Konstruktor mit Parametern
+    //       (personalnummer, name, grundlohn, gefahreneKm, kmPauschale).
+    //       Die ersten drei Werte per base(...) an den Konstruktor von
+    //       Mitarbeiter weitergeben, die restlichen zwei im eigenen
+    //       Konstruktor-Rumpf setzen.
 
-    public decimal BerechneMonatslohn()
-    {
-        return BerechneGrundlohn() + _gefahreneKm * _kmPauschale;
-    }
+    // TODO: public decimal BerechneMonatslohn()
+    //       Gibt BerechneGrundlohn() + _gefahreneKm * _kmPauschale zurueck.
+    //       Kein virtual/override noetig: das ist eine eigene Methode,
+    //       die in der Basisklasse gar nicht existiert.
 }

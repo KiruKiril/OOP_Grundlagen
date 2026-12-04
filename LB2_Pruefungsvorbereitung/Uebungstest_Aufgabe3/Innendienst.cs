@@ -1,17 +1,16 @@
 namespace Uebungstest_Aufgabe3;
 
-internal class Innendienst : Mitarbeiter
+// TODO: Von Mitarbeiter erben (Vererbung mit ":"-Syntax).
+internal class Innendienst
 {
-    private readonly decimal _bonusFix;
+    // TODO: privates Feld fuer den fixen Bonus (decimal _bonusFix).
 
-    public Innendienst(string personalnummer, string name, decimal grundlohn, decimal bonusFix)
-        : base(personalnummer, name, grundlohn)
-    {
-        _bonusFix = bonusFix;
-    }
+    // TODO: Konstruktor mit Parametern (personalnummer, name, grundlohn, bonusFix).
+    //       Die ersten drei Werte per base(...) an den Konstruktor von
+    //       Mitarbeiter weitergeben, _bonusFix im eigenen Konstruktor-Rumpf setzen.
 
-    public decimal BerechneMonatslohn()
-    {
-        return BerechneGrundlohn() + _bonusFix;
-    }
+    // TODO: public decimal BerechneMonatslohn()
+    //       Gibt BerechneGrundlohn() + _bonusFix zurueck.
+    //       Kein virtual/override noetig: das ist eine eigene Methode,
+    //       die in der Basisklasse gar nicht existiert.
 }
