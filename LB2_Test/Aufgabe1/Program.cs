@@ -1,4 +1,4 @@
-namespace Grundlagen;
+namespace Aufgabe1;
 
 internal class Program
 {

@@ -49,52 +49,43 @@ Steht so in `Lernziele_LB2.pdf`, Abschnitt 6. Nicht dafür lernen:
 
 ## 5. Lernreihenfolge
 
-Aufgebaut von null, jeder Schritt braucht nur die vorherigen. Nicht nach
-Aufgabennummer, sondern nach Abhängigkeit. In jedem Schritt baue ich ein
-Skeleton mit TODO-Kommentaren, Kiril schreibt den Code selbst, danach wird
-kompiliert und geprüft.
+Gearbeitet wird direkt am Übungstest. Die Theorie kommt jeweils zu der Aufgabe,
+in der sie gebraucht wird — nicht vorher und nicht an erfundenen Beispielen.
+Claude erklärt und prüft, Kiril schreibt den Code.
 
-1. **Fundament** — Klasse vs. Objekt, Feld vs. Eigenschaft, `public` /
-   `private` / `protected`, Namenskonventionen (PascalCase, camelCase,
-   `_camelCase`). Dazu einmal ein Konsolenprojekt von Hand anlegen und starten.
-2. **Eigenschaften** — Auto-Property, Read-Only, berechnete Eigenschaft mit
-   `=>`, validierender Setter mit `ArgumentOutOfRangeException`.
-   Das ist Aufgabe 1 Teil A.
-3. **Konstruktoren** — Zweck, Überladung, Objekt-Initializer `{ }`.
-4. **Methoden & Kapselung** — Zugriffstyp, Rückgabetyp, Parameter, `return`,
-   `null` als Rückgabewert; privates Feld hinter kontrollierter Schnittstelle.
-5. **`List<T>`** — Objekte sammeln, durchsuchen, zählen, Durchschnitt bilden.
-   Das ist Aufgabe 1 Teil B.
-6. **Aufgabe 1 lösen** (20 P) — allein, ohne Vorlage.
-7. **Vererbung** — `:`-Syntax, `base(...)`, `protected` im Vererbungskontext,
-   `sealed`, Begriffe Basisklasse / Subklasse / Generalisierung /
-   Spezialisierung. Danach **Aufgabe 3 lösen** (20 P).
-8. **Werkzeuge** — NuGet-Paket einbinden, XML-Kommentare so schreiben, dass
-   IntelliSense anspringt, eigene Klassenbibliothek + Projektreferenz.
-   Danach **Aufgabe 2 lösen** (15 P).
-9. **Trockenlauf** — der ganze Übungstest in einem Zug, ohne KI, nur mit dem
+Reihenfolge nach Abhängigkeit, nicht nach Aufgabennummer:
+
+1. **Aufgabe 1 Teil A** — Datenklasse `Geraet`: Klasse und Objekt,
+   Eigenschaften, validierender Setter, berechnete Read-Only-Eigenschaft.
+2. **Aufgabe 1 Teil B** — `Lagerverwaltung`: Methoden mit Parametern und
+   Rückgabewert, `null` als Rückgabewert, `List<T>`, Kapselung.
+3. **Aufgabe 3** — Vererbung: `:`-Syntax, `base(...)`, `protected`, `sealed`.
+4. **Aufgabe 2** — Clean-Code-Umbenennung, XML-Doku, NuGet-Paket. Werkzeugarbeit,
+   braucht am wenigsten OOP-Verständnis, kommt deshalb zuletzt.
+5. **Lernziel-Lücken** — eigene Klassenbibliothek mit Projektreferenz und die
+   Begriffsfragen. Stehen im Lernzielkatalog, kommen im Übungstest nicht vor.
+6. **Trockenlauf** — der ganze Übungstest in einem Zug, ohne KI, nur mit dem
    A4-Blatt, Zeit gemessen. Danach die Lücken nacharbeiten.
-10. **A4-Zusammenfassung** — muss selbst erstellt sein, also schreibt Kiril
-    sie. Claude prüft am Ende nur gegen die Lernziele, was fehlt.
+7. **A4-Zusammenfassung** — muss selbst erstellt sein, also schreibt Kiril sie.
+   Claude prüft am Ende nur gegen die Lernziele, was fehlt.
 
-Geübt wird in der Solution `LB2_Test.sln`. Die Schritte 1 bis 5 laufen im
-Projekt `Grundlagen/` an einer eigenen kleinen Klasse — absichtlich nicht an
-`Geraet`, damit Aufgabe 1 in Schritt 6 ein echter Selbsttest bleibt. Die drei
-Übungstest-Aufgaben bekommen danach je ein eigenes Projekt in derselben
-Solution.
+Jede Aufgabe bekommt ein eigenes Konsolenprojekt in der Solution
+`LB2_Test.sln`. Die Projekte starten leer: keine Skeletons, keine
+TODO-Kommentare, keine erklärenden Kommentare. Die Aufgabenstellung läuft über
+den Chat, nicht über den Code.
 
 ## 6. Tagesaufteilung
 
 Sechs Tage, 04.12. bis 09.12. Sie steht und fällt mit der Zeit pro Tag.
 
-| Tag | Schritte |
+| Tag | Dran |
 |---|---|
-| Fr 04.12. | 1–3 |
-| Sa 05.12. | 4–5 |
-| So 06.12. | 6 (Aufgabe 1) |
-| Mo 07.12. | 7 (Vererbung + Aufgabe 3) |
-| Di 08.12. | 8 (Werkzeuge + Aufgabe 2) |
-| Mi 09.12. | 9–10 (Trockenlauf, A4-Blatt) |
+| Fr 04.12. | Aufgabe 1, Teil A und B |
+| Sa 05.12. | Aufgabe 3 |
+| So 06.12. | Aufgabe 2 |
+| Mo 07.12. | Lernziel-Lücken |
+| Di 08.12. | Trockenlauf |
+| Mi 09.12. | A4-Blatt und Nacharbeiten |
 
 ## 7. Offene Risiken
 
