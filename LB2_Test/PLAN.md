@@ -68,8 +68,7 @@ kompiliert und geprüft.
 6. **Aufgabe 1 lösen** (20 P) — allein, ohne Vorlage.
 7. **Vererbung** — `:`-Syntax, `base(...)`, `protected` im Vererbungskontext,
    `sealed`, Begriffe Basisklasse / Subklasse / Generalisierung /
-   Spezialisierung. Danach **Aufgabe 3 lösen** (20 P); das Skeleton dazu liegt
-   schon in `Uebungstest_Aufgabe3/`.
+   Spezialisierung. Danach **Aufgabe 3 lösen** (20 P).
 8. **Werkzeuge** — NuGet-Paket einbinden, XML-Kommentare so schreiben, dass
    IntelliSense anspringt, eigene Klassenbibliothek + Projektreferenz.
    Danach **Aufgabe 2 lösen** (15 P).
@@ -77,6 +76,12 @@ kompiliert und geprüft.
    A4-Blatt, Zeit gemessen. Danach die Lücken nacharbeiten.
 10. **A4-Zusammenfassung** — muss selbst erstellt sein, also schreibt Kiril
     sie. Claude prüft am Ende nur gegen die Lernziele, was fehlt.
+
+Geübt wird in der Solution `LB2_Test.sln`. Die Schritte 1 bis 5 laufen im
+Projekt `Grundlagen/` an einer eigenen kleinen Klasse — absichtlich nicht an
+`Geraet`, damit Aufgabe 1 in Schritt 6 ein echter Selbsttest bleibt. Die drei
+Übungstest-Aufgaben bekommen danach je ein eigenes Projekt in derselben
+Solution.
 
 ## 6. Tagesaufteilung
 
