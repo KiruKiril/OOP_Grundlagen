@@ -12,20 +12,22 @@ public class Lagerverwaltung
     
     public Geraet GeraetSuchen(string seriennummer)
     {
+        Geraet gefunden = null; 
         foreach (Geraet geraet in _geraete)
         {
             if (geraet.Seriennummer == seriennummer)
             {
-                return geraet;
+                gefunden = geraet;
             }
         }
-        return null;
+        return gefunden;
     }
 
     public double DurchschnittsalterJahre()
     {
         double anzahl = 0;
         double summe = 0;
+        double ergebnis = 0;
         
         foreach (Geraet geraet in _geraete)
         {
@@ -33,7 +35,9 @@ public class Lagerverwaltung
             anzahl = anzahl + 1;
         }
 
-        return summe / anzahl; 
+        ergebnis = summe / anzahl; 
+
+        return ergebnis; 
     }
 
     public int AnzahlProHersteller(string hersteller)
