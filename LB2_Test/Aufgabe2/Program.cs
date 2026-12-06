@@ -1,3 +1,5 @@
+using ConsoleTables;
+
 namespace Aufgabe2;
 
 internal class Program

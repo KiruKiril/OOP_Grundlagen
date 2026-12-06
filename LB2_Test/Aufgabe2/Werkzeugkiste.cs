@@ -1,3 +1,5 @@
+using ConsoleTables;
+
 namespace Aufgabe2;
 
 /// <summary>
@@ -15,14 +17,17 @@ public class Werkzeugkiste
     }
 
     /// <summary>
-    /// Schreibt alle Werkzeuge auf die Konsole, eine Zeile pro Werkzeug.
-    /// Bei leerer Kiste erscheint keine Ausgabe.
+    /// Schreibt alle Werkzeuge als formatierte Tabelle auf die Konsole,
+    /// mit den Spalten Bezeichnung, Kategorie und Preis sowie der Anzahl Eintraege.
+    /// Bei leerer Kiste erscheinen nur die Spaltentitel und "Count: 0".
     /// </summary>
     public void AlleAnzeigen()
     {
+        var tabelle = new ConsoleTable("Bezeichnung", "Kategorie", "Preis");
         foreach (var werkzeug in _werkzeuge)
         {
-            Console.WriteLine(werkzeug.Bezeichnung + " " + werkzeug.Kategorie + " " + werkzeug.Preis);
+            tabelle.AddRow(werkzeug.Bezeichnung, werkzeug.Kategorie, werkzeug.Preis);
         }
+        tabelle.Write();
     }
 }
