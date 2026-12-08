@@ -24,22 +24,13 @@ internal class Aufgabe2
         Assembly bibliothek = typeof(Fahrschule).Assembly;
         Assembly programm = Assembly.GetExecutingAssembly();
 
-        Console.WriteLine($"\nDer Typ Fahrschule liegt in: {bibliothek.GetName().Name}.dll");
-        Console.WriteLine($"Dieses Programm liegt in:    {programm.GetName().Name}.dll");
-        Console.WriteLine($"Einstiegspunkt der Bibliothek: {Einstiegspunkt(bibliothek)}");
-        Console.WriteLine($"Einstiegspunkt des Programms:  {Einstiegspunkt(programm)}");
+        string einstieg = bibliothek.EntryPoint == null
+            ? "keinen Einstiegspunkt, darum ist sie nicht startbar"
+            : $"{bibliothek.EntryPoint.Name} als Einstiegspunkt";
+
+        Console.WriteLine($"\nFahrschule stammt aus {bibliothek.GetName().Name}.dll, " +
+                          $"nicht aus {programm.GetName().Name}.dll");
+        Console.WriteLine($"Diese Bibliothek hat {einstieg}.");
         Console.WriteLine();
-    }
-
-    private static string Einstiegspunkt(Assembly assembly)
-    {
-        MethodInfo start = assembly.EntryPoint;
-
-        if (start == null)
-        {
-            return "keiner, die DLL ist nicht startbar";
-        }
-
-        return $"{start.DeclaringType.Name}.{start.Name}";
     }
 }
