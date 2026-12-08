@@ -4,6 +4,11 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
+
+    <PackageId>Gibb.Fahrschule</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Luca Glogger &amp; Kiril Rothacher</Authors>
+    <Description>Fachklassen unseres Fallbeispiels Fahrschule aus dem Modul OOP.</Description>
   </PropertyGroup>
 
 </Project>

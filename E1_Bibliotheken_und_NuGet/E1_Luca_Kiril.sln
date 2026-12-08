@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "E1_Luca_Kiril", "E1_Luca_Ki
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Fahrschule_Bibliothek", "Fahrschule_Bibliothek\Fahrschule_Bibliothek.csproj", "{4EA5D1B4-9D69-4BE9-B907-9D390EE8A104}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Paket_Test", "Paket_Test\Paket_Test.csproj", "{1B28D79C-559F-4D0C-B313-74C363DC3A25}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -41,6 +43,18 @@ Global
 		{4EA5D1B4-9D69-4BE9-B907-9D390EE8A104}.Release|x64.Build.0 = Release|Any CPU
 		{4EA5D1B4-9D69-4BE9-B907-9D390EE8A104}.Release|x86.ActiveCfg = Release|Any CPU
 		{4EA5D1B4-9D69-4BE9-B907-9D390EE8A104}.Release|x86.Build.0 = Release|Any CPU
+		{1B28D79C-559F-4D0C-B313-74C363DC3A25}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1B28D79C-559F-4D0C-B313-74C363DC3A25}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1B28D79C-559F-4D0C-B313-74C363DC3A25}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{1B28D79C-559F-4D0C-B313-74C363DC3A25}.Debug|x64.Build.0 = Debug|Any CPU
+		{1B28D79C-559F-4D0C-B313-74C363DC3A25}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{1B28D79C-559F-4D0C-B313-74C363DC3A25}.Debug|x86.Build.0 = Debug|Any CPU
+		{1B28D79C-559F-4D0C-B313-74C363DC3A25}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1B28D79C-559F-4D0C-B313-74C363DC3A25}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1B28D79C-559F-4D0C-B313-74C363DC3A25}.Release|x64.ActiveCfg = Release|Any CPU
+		{1B28D79C-559F-4D0C-B313-74C363DC3A25}.Release|x64.Build.0 = Release|Any CPU
+		{1B28D79C-559F-4D0C-B313-74C363DC3A25}.Release|x86.ActiveCfg = Release|Any CPU
+		{1B28D79C-559F-4D0C-B313-74C363DC3A25}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
