@@ -1,7 +1,7 @@
 namespace Fahrschule_Bibliothek;
 
 // Bleibt internal: nur Fahrschueler rechnet damit, von aussen braucht ihn niemand.
-internal class Alterrechner
+internal static class Alterrechner
 {
     public static int Jahre(DateTimeOffset geburtsdatum)
     {

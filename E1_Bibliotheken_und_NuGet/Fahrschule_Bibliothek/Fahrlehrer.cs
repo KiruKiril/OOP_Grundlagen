@@ -2,17 +2,18 @@ namespace Fahrschule_Bibliothek;
 
 public class Fahrlehrer
 {
+    private readonly List<string> kategorien;
     private int stundenansatz;
 
     public Fahrlehrer(string name, int stundenansatz, List<string> kategorien)
     {
         Name = name;
         Stundenansatz = stundenansatz;
-        Kategorien = kategorien;
+        // Kopie: sonst kann der Aufrufer die Kategorien über seine eigene Liste ändern.
+        this.kategorien = new List<string>(kategorien);
     }
 
     public string Name { get; set; }
-    public List<string> Kategorien { get; set; } = new List<string>();
 
     public int Stundenansatz
     {
@@ -29,9 +30,16 @@ public class Fahrlehrer
         }
     }
 
+    /// <summary>Gibt die Fahrkategorien als Kopie zurück, zum Beispiel B und A.</summary>
+    /// <returns>Eine neue Liste; Änderungen daran wirken nicht auf den Fahrlehrer.</returns>
+    public List<string> Kategorien()
+    {
+        return new List<string>(kategorien);
+    }
+
     public bool KannKategorie(string kategorie)
     {
-        return Kategorien.Contains(kategorie);
+        return kategorien.Contains(kategorie);
     }
 
     public int BerechneHonorar(int dauerMinuten)

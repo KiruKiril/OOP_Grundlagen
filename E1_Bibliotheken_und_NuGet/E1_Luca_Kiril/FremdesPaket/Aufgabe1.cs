@@ -1,4 +1,6 @@
 using Codecrete.SwissQRBill.Generator;
+using E1_Luca_Kiril.EigeneBibliothek;
+using Fahrschule_Bibliothek;
 
 namespace E1_Luca_Kiril.FremdesPaket;
 
@@ -7,16 +9,15 @@ internal class Aufgabe1
     // Test-IBAN aus der Spezifikation, kein echtes Konto. Als QR-IBAN verlangt sie eine Referenz.
     private const string TestIban = "CH4431999123000889012";
 
-    // 90 Franken pro Stunde aus G2, eine Fahrstunde dauert 90 Minuten.
     private const int AnzahlFahrstunden = 3;
-    private const decimal PreisProFahrstunde = 135.00m;
     private const string Rechnungsnummer = "20260042";
 
     public static void Ausfuehren()
     {
         Console.WriteLine("=== Aufgabe 1: Fremdes NuGet-Paket nutzen ===");
 
-        Bill rechnung = Rechnung();
+        Fahrschule schule = Beispieldaten.Fahrschule();
+        Bill rechnung = Rechnung(schule, schule.Stundenplan()[0]);
         ValidationResult pruefung = QRBill.Validate(rechnung);
 
         if (!pruefung.IsValid)
@@ -37,7 +38,7 @@ internal class Aufgabe1
         Console.WriteLine();
     }
 
-    private static Bill Rechnung()
+    private static Bill Rechnung(Fahrschule schule, Fahrstunde stunde)
     {
         return new Bill
         {
@@ -47,7 +48,7 @@ internal class Aufgabe1
 
             Creditor = new Address
             {
-                Name = "Fahrschule Drive Easy",
+                Name = schule.Name,
                 Street = "Bahnhofstrasse",
                 HouseNo = "12",
                 PostalCode = "8001",
@@ -55,12 +56,13 @@ internal class Aufgabe1
                 CountryCode = "CH"
             },
 
-            Amount = AnzahlFahrstunden * PreisProFahrstunde,
+            // Betrag und Dauer rechnet die eigene Bibliothek, nichts davon ist hier notiert.
+            Amount = AnzahlFahrstunden * stunde.Kosten() / 100m,
             Currency = "CHF",
 
             Debtor = new Address
             {
-                Name = "Luca Rossi",
+                Name = stunde.Schueler.Name,
                 Street = "Seestrasse",
                 HouseNo = "44",
                 PostalCode = "8700",
@@ -68,8 +70,8 @@ internal class Aufgabe1
                 CountryCode = "CH"
             },
 
-            UnstructuredMessage = $"{AnzahlFahrstunden} Fahrstunden à 90 Minuten, " +
-                                  $"Rechnung {Rechnungsnummer}",
+            UnstructuredMessage = $"{AnzahlFahrstunden} Fahrstunden à {stunde.DauerMinuten} " +
+                                  $"Minuten, Rechnung {Rechnungsnummer}",
 
             Format = new BillFormat
             {
