@@ -1,6 +1,6 @@
 namespace Fahrschule_Bibliothek;
 
-// Aufgabe 5: konsequent gekapselte Klasse.
+// Konsequent gekapselte Klasse, uebernommen aus G2.
 // Das Geheimnis ist der Kilometerstand. Er liegt in einem privaten Feld,
 // ist nach aussen nur lesbar und wachst einzig ueber KilometerFahren.
 public class Fahrzeug
