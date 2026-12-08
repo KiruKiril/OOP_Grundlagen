@@ -1,7 +1,6 @@
 namespace Fahrschule_Bibliothek;
 
-// Diese Hilfsklasse bleibt internal: nur Fahrschueler rechnet damit das Alter,
-// von aussen braucht sie niemand. Sie gehört nicht zur Schnittstelle der Bibliothek.
+// Bleibt internal: nur Fahrschueler rechnet damit, von aussen braucht ihn niemand.
 internal class Alterrechner
 {
     public static int Jahre(DateTimeOffset geburtsdatum)

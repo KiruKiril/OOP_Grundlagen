@@ -9,12 +9,11 @@ internal class Aufgabe2
     {
         Console.WriteLine("=== Aufgabe 2: Eigene Bibliothek über Projektreferenz ===");
 
-        // Alle folgenden Typen stammen aus dem Bibliotheksprojekt.
         Fahrschule schule = Beispieldaten.Fahrschule();
         Fahrschueler luca = schule.SucheSchueler("Luca Rossi");
 
-        Console.WriteLine($"{schule.Name}: {schule.AnzahlSchueler} Schüler, " +
-                          $"{schule.Stundenplan().Count} geplante Fahrstunden");
+        Console.WriteLine($"{schule.Name}, Schüler: {schule.AnzahlSchueler}, " +
+                          $"geplante Fahrstunden: {schule.Stundenplan().Count}");
         Console.WriteLine($"{luca.Name} hat {luca.AnzahlAbsolvierterStunden} Fahrstunden " +
                           $"absolviert, prüfungsreif: {(luca.IstPruefungsreif ? "ja" : "nein")}");
 

@@ -4,12 +4,10 @@ namespace E1_Luca_Kiril.FremdesPaket;
 
 internal class Aufgabe1
 {
-    // Test-IBAN aus der Spezifikation der Schweizer QR-Rechnung, kein echtes Konto.
-    // Es ist eine QR-IBAN (Institut-ID 31999), darum verlangt die Norm eine QR-Referenz.
+    // Test-IBAN aus der Spezifikation, kein echtes Konto. Als QR-IBAN verlangt sie eine Referenz.
     private const string TestIban = "CH4431999123000889012";
 
-    // Zahlen aus unserem Fallbeispiel in G2: Marco Bianchi kostet 90 Franken pro
-    // Stunde, eine Fahrstunde dauert 90 Minuten, macht 135 Franken pro Stunde.
+    // 90 Franken pro Stunde aus G2, eine Fahrstunde dauert 90 Minuten.
     private const int AnzahlFahrstunden = 3;
     private const decimal PreisProFahrstunde = 135.00m;
     private const string Rechnungsnummer = "20260042";
@@ -55,7 +53,7 @@ internal class Aufgabe1
         {
             Account = TestIban,
 
-            // Die Prüfziffer der 27-stelligen Referenz rechnet die Bibliothek dazu.
+            // Die Prüfziffer rechnet die Bibliothek dazu.
             Reference = Payments.CreateQRReference(Rechnungsnummer),
 
             Creditor = new Address
