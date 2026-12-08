@@ -11,15 +11,11 @@ internal class Aufgabe2
 
         Fahrschule schule = Beispieldaten.Fahrschule();
         Fahrschueler luca = schule.SucheSchueler("Luca Rossi");
-
-        Console.WriteLine($"{schule.Name}, Schüler: {schule.AnzahlSchueler}, " +
-                          $"geplante Fahrstunden: {schule.Stundenplan().Count}");
-        Console.WriteLine($"{luca.Name} hat {luca.AnzahlAbsolvierterStunden} Fahrstunden " +
-                          $"absolviert, prüfungsreif: {(luca.IstPruefungsreif ? "ja" : "nein")}");
-
         Fahrstunde naechste = schule.Stundenplan()[0];
-        Console.WriteLine($"Nächste Stunde: {naechste.Thema}, {naechste.DauerMinuten} Minuten " +
-                          $"für {Geld.AlsText(naechste.Kosten())}");
+
+        Console.WriteLine($"{schule.Name}: {luca.Name} hat {luca.AnzahlAbsolvierterStunden} " +
+                          $"Fahrstunden absolviert, die nächste kostet " +
+                          $"{Geld.AlsText(naechste.Kosten())}");
 
         Assembly bibliothek = typeof(Fahrschule).Assembly;
         Assembly programm = Assembly.GetExecutingAssembly();

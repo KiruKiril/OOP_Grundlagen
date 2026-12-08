@@ -22,9 +22,7 @@ internal class Program
         Console.WriteLine($"{stunde.DauerMinuten} Minuten bei {marco.Name} " +
                           $"kosten {Geld.AlsText(stunde.Kosten())}");
 
-        Assembly bibliothek = typeof(Fahrschule).Assembly;
-        Console.WriteLine($"\nBibliothek: {bibliothek.GetName().Name} " +
-                          $"Version {bibliothek.GetName().Version}");
-        Console.WriteLine($"Geladen aus: {bibliothek.Location}");
+        AssemblyName bibliothek = typeof(Fahrschule).Assembly.GetName();
+        Console.WriteLine($"geliefert von {bibliothek.Name}.dll, Version {bibliothek.Version}");
     }
 }

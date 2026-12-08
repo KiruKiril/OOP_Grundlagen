@@ -44,11 +44,9 @@ public class Fahrschule
         stundenplan.Add(stunde);
     }
 
-    /// <summary>
-    /// Sucht einen aufgenommenen Fahrschüler anhand seines Namens.
-    /// </summary>
-    /// <param name="name">Der vollständige Name, gross- und kleinschreibungsgenau.</param>
-    /// <returns>Der gefundene Fahrschüler, oder null, wenn kein Name übereinstimmt.</returns>
+    /// <summary>Sucht einen Fahrschüler anhand seines Namens.</summary>
+    /// <param name="name">Vollständiger Name, Gross- und Kleinschreibung zählt.</param>
+    /// <returns>Der Fahrschüler, oder null, wenn keiner passt.</returns>
     public Fahrschueler SucheSchueler(string name)
     {
         foreach (Fahrschueler eintrag in schueler)

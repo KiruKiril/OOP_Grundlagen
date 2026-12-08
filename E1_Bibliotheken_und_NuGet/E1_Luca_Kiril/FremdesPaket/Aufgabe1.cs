@@ -15,22 +15,14 @@ internal class Aufgabe1
     public static void Ausfuehren()
     {
         Console.WriteLine("=== Aufgabe 1: Fremdes NuGet-Paket nutzen ===");
-        Console.WriteLine("Paket: Codecrete.SwissQRBill.Core 3.5.1 (MIT)\n");
 
         Bill rechnung = Rechnung();
-
         ValidationResult pruefung = QRBill.Validate(rechnung);
 
         if (!pruefung.IsValid)
         {
-            Console.WriteLine("Die Rechnungsdaten sind noch nicht vollständig:");
-
-            foreach (ValidationMessage meldung in pruefung.ValidationMessages)
-            {
-                Console.WriteLine($"  {meldung.Field}: {meldung.MessageKey}");
-            }
-
-            Console.WriteLine();
+            Console.WriteLine("Unvollständige Rechnungsdaten: " +
+                              string.Join(", ", pruefung.ValidationMessages.Select(m => m.Field)));
             return;
         }
 
@@ -38,12 +30,10 @@ internal class Aufgabe1
         string pfad = Path.Combine(AppContext.BaseDirectory, "qr-rechnung.svg");
         File.WriteAllBytes(pfad, svg);
 
-        Console.WriteLine($"Rechnung von {rechnung.Creditor.Name} an {rechnung.Debtor.Name}");
-        Console.WriteLine($"Betrag: {rechnung.Amount:N2} {rechnung.Currency}");
-        Console.WriteLine($"QR-Referenz: {Payments.FormatQrReferenceNumber(rechnung.Reference)}");
-        Console.WriteLine($"Konto: {Payments.FormatIban(rechnung.Account)}");
-        Console.WriteLine($"\n{svg.Length} Bytes Einzahlungsschein geschrieben nach");
-        Console.WriteLine(pfad);
+        Console.WriteLine($"Rechnung an {rechnung.Debtor.Name} über {rechnung.Amount:N2} " +
+                          $"{rechnung.Currency}, Referenz " +
+                          $"{Payments.FormatQrReferenceNumber(rechnung.Reference)}");
+        Console.WriteLine($"{svg.Length} Bytes Einzahlungsschein: {pfad}");
         Console.WriteLine();
     }
 
@@ -53,7 +43,6 @@ internal class Aufgabe1
         {
             Account = TestIban,
 
-            // Die Prüfziffer rechnet die Bibliothek dazu.
             Reference = Payments.CreateQRReference(Rechnungsnummer),
 
             Creditor = new Address
