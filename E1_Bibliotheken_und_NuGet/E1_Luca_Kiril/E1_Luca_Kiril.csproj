@@ -11,4 +11,8 @@
     <PackageReference Include="Codecrete.SwissQRBill.Core" Version="3.5.1" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Fahrschule_Bibliothek\Fahrschule_Bibliothek.csproj" />
+  </ItemGroup>
+
 </Project>
