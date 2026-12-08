@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>LB2 OOP - Spicker Vorlage</title>
+<style>
+  @page { size: A4; margin: 7mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Helvetica Neue", Arial, sans-serif; color: #000; background: #fff; }
+  .page { width: 196mm; height: 281mm; padding: 0; overflow: hidden; position: relative; }
+  .page + .page { page-break-before: always; margin-top: 6mm; border-top: 1px dashed #bbb; padding-top: 4mm; }
+  h1 { font-size: 8.5pt; margin: 0 0 1.5mm 0; text-transform: uppercase; letter-spacing: .4pt; border-bottom: 1.2pt solid #000; padding-bottom: .6mm; }
+  .cols { column-count: 2; column-gap: 4.5mm; column-rule: .4pt solid #ccc; }
+  .b { break-inside: avoid; margin: 0 0 1.8mm 0; display: grid; grid-template-columns: 1fr 24mm; gap: 1.4mm; }
+  .b.full { grid-template-columns: 1fr; }
+  h2 { grid-column: 1 / -1; font-size: 6.6pt; margin: 0 0 .5mm 0; background: #000; color: #fff; padding: .3mm 1mm; font-weight: 700; }
+  pre { font-family: "SF Mono", Consolas, Menlo, monospace; font-size: 6.1pt; line-height: 1.17; margin: 0; white-space: pre; }
+  .n { font-size: 5.6pt; line-height: 1.22; color: #222; }
+  .n b { font-weight: 700; }
+  .k { color: #000; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-size: 5.7pt; margin: 0 0 1.8mm 0; break-inside: avoid; }
+  th, td { border: .4pt solid #999; padding: .3mm .8mm; text-align: left; vertical-align: top; }
+  th { background: #e8e8e8; font-size: 5.5pt; }
+  td.c { text-align: center; }
+  .box { border: 1.1pt solid #000; padding: 1.2mm; margin: 0 0 2mm 0; break-inside: avoid; }
+  .box h3 { font-size: 6.6pt; margin: 0 0 .8mm 0; text-transform: uppercase; }
+  ol, ul { margin: 0; padding-left: 3.2mm; font-size: 5.9pt; line-height: 1.3; }
+  .sec { font-size: 6.4pt; font-weight: 700; margin: 0 0 .6mm 0; border-bottom: .5pt solid #000; break-inside: avoid; }
+  .fact { font-size: 5.8pt; line-height: 1.28; margin: 0 0 1.8mm 0; break-inside: avoid; }
+  .fact p { margin: 0 0 .5mm 0; }
+  code { font-family: Consolas, Menlo, monospace; font-size: 5.7pt; }
+  .p2 table { font-size: 7.3pt; }
+  .p2 th { font-size: 7.1pt; }
+  .p2 .fact { font-size: 7.5pt; line-height: 1.3; margin-bottom: 2.4mm; }
+  .p2 .sec { font-size: 8.2pt; margin-bottom: 1mm; }
+  .p2 ol, .p2 ul { font-size: 7.5pt; line-height: 1.38; }
+  .p2 .box h3 { font-size: 8.2pt; }
+  .p2 code { font-size: 7.2pt; }
+  .p2 th, .p2 td { padding: .5mm 1mm; }
+  .foot { position: absolute; bottom: 0; right: 0; font-size: 5pt; color: #777; }
+</style>
+</head>
+<body>
+
+<div class="page">
+<h1>LB2 OOP &mdash; Seite 1: Code-Muster</h1>
+<div class="cols">
+
+  <div class="b">
+    <h2>1 &nbsp;Klasse, Properties, Validierung, berechneter Wert</h2>
+<pre>public class Geraet
+{
+  public string Seriennummer { get; set; }
+  public string Hersteller { get; set; }
+
+  private int _baujahr;
+
+  public int Baujahr
+  {
+    get { return _baujahr; }
+    set
+    {
+      if (value &gt; DateTime.Now.Year)
+      {
+        throw new ArgumentOutOfRangeException(
+          nameof(value), "nicht in Zukunft");
+      }
+      _baujahr = value;
+    }
+  }
+
+  public int AlterJahre
+  {
+    get { return DateTime.Now.Year - Baujahr; }
+  }
+}</pre>
+    <div class="n">
+      <b>value</b> = neuer Wert.<br>
+      <b>Baujahr</b> im Setter = alter Wert.<br><br>
+      <b>throw</b> beendet sofort &rarr; kein <code>else</code>.<br><br>
+      Nur <code>get</code> = read-only.<br><br>
+      Bereich pr&uuml;fen:<br>
+      <code>value &lt; 1 || value &gt; 500</code><br><br>
+      Namen: Klasse/Property <b>Pascal</b>, Parameter <b>camel</b>, Feld <b>_camel</b>.
+    </div>
+  </div>
+
+  <div class="b">
+    <h2>2 &nbsp;Konstruktor + &Uuml;berladung</h2>
+<pre>public class Mitarbeiter
+{
+  public string Name { get; set; }
+  protected decimal Grundlohn { get; set; }
+
+  public Mitarbeiter(string name)
+  {
+    Name = name;
+    Grundlohn = 4000.00m;
+  }
+
+  public Mitarbeiter(string name, decimal lohn)
+  {
+    Name = name;
+    Grundlohn = lohn;
+  }
+
+  public decimal BerechneGrundlohn()
+  {
+    return Grundlohn;
+  }
+}</pre>
+    <div class="n">
+      Name = Klassenname, <b>kein</b> R&uuml;ckgabetyp.<br><br>
+      L&auml;uft beim <code>new</code>.<br><br>
+      Eigener Ktor &rarr; parameterloser f&auml;llt weg.<br><br>
+      <b>&Uuml;berladen</b> = gleicher Name, andere Parameterliste.<br><br>
+      <code>this.x = x</code> nur bei Namensgleichheit.
+    </div>
+  </div>
+
+  <div class="b">
+    <h2>3 &nbsp;Objekte erzeugen</h2>
+<pre>Geraet g1 = new Geraet();
+g1.Seriennummer = "SN-001";
+
+Geraet g2 = new Geraet
+{
+  Seriennummer = "SN-002",
+  Hersteller   = "Niagra",
+  Baujahr      = 2014
+};</pre>
+    <div class="n">
+      Objekt-Initializer: <b>Komma</b> zwischen den Zeilen, <b>Semikolon</b> nach <code>}</code>.<br><br>
+      Klasse = Bauplan, Objekt = Instanz davon.
+    </div>
+  </div>
+
+  <div class="b">
+    <h2>4 &nbsp;List&lt;T&gt; verwalten</h2>
+<pre>private List&lt;Geraet&gt; _geraete
+                 = new List&lt;Geraet&gt;();
+
+public void Hinzufuegen(Geraet geraet)
+{
+  _geraete.Add(geraet);
+}
+
+public Geraet Suchen(string seriennummer)
+{
+  Geraet gefunden = null;
+  foreach (Geraet g in _geraete)
+  {
+    if (g.Seriennummer == seriennummer)
+    {
+      gefunden = g;
+    }
+  }
+  return gefunden;
+}
+
+public int AnzahlProHersteller(string h)
+{
+  int anzahl = 0;
+  foreach (Geraet g in _geraete)
+  {
+    if (g.Hersteller == h) { anzahl++; }
+  }
+  return anzahl;
+}
+
+public double Durchschnittsalter()
+{
+  double summe = 0;
+  foreach (Geraet g in _geraete)
+  {
+    summe = summe + g.AlterJahre;
+  }
+  return summe / _geraete.Count;
+}</pre>
+    <div class="n">
+      <code>.Add()</code> anh&auml;ngen,<br>
+      <code>.Count</code> Anzahl.<br><br>
+      R&uuml;ckgabetyp <b>X</b> &rarr; auf <b>jedem</b> Weg ein X zur&uuml;ckgeben.<br><br>
+      <b>null</b> ist ein g&uuml;ltiges Objekt-Ergebnis &rarr; "nicht gefunden" entscheidet der <b>Aufrufer</b>, nicht die Methode.<br><br>
+      <code>int/int</code> schneidet ab &rarr; <code>double</code> nehmen.<br><br>
+      Eine Liste vom Basisklassen-Typ nimmt Objekte aller Subklassen:<br>
+      <code>List&lt;Mitarbeiter&gt;</code>
+    </div>
+  </div>
+
+  <div class="b">
+    <h2>5 &nbsp;Vererbung mit base(...)</h2>
+<pre>public class Innendienst : Mitarbeiter
+{
+  private decimal _bonusFix;
+
+  public Innendienst(string personalnummer,
+      string name, decimal grundlohn,
+      decimal bonusFix)
+    : base(personalnummer, name, grundlohn)
+  {
+    _bonusFix = bonusFix;
+  }
+
+  public decimal BerechneMonatslohn()
+  {
+    return BerechneGrundlohn() + _bonusFix;
+  }
+}</pre>
+    <div class="n">
+      <code>: Mitarbeiter</code> = <b>erbt von</b>.<br><br>
+      <code>: base(...)</code> = ruft Basis-Konstruktor. <b>Pflicht</b>, wenn Basis keinen parameterlosen Ktor hat, sonst <b>CS1729</b>.<br><br>
+      Reihenfolge: erst <b>base</b>, dann eigener K&ouml;rper.<br><br>
+      Werte der Basis <b>nicht</b> selbst zuweisen &rarr; weitergeben.<br><br>
+      Wert der Basis &uuml;ber die <b>Methode</b> lesen, nicht am Feld vorbei.<br><br>
+      Basis-Methode rufen:<br>
+      <code>base.Anzeigen();</code>
+    </div>
+  </div>
+
+  <div class="b">
+    <h2>6 &nbsp;Ausgabe formatieren</h2>
+<pre>Console.WriteLine(
+  $"{Personalnummer} {Name}: " +
+  $"Grundlohn {Grundlohn:F2} CHF");
+
+Console.WriteLine("Alter: " + g1.AlterJahre);
+
+Console.WriteLine(gefunden == null
+  ? "nichts gefunden"
+  : gefunden.Seriennummer);</pre>
+    <div class="n">
+      <code>$"..."</code> + <code>{}</code> = Interpolation.<br><br>
+      <code>:F2</code> = zwei Dezimalstellen, geh&ouml;rt <b>nur</b> an die Ausgabe, nie in <code>return</code>.<br><br>
+      <code>?:</code> = wenn ? dann : sonst.
+    </div>
+  </div>
+
+  <div class="b">
+    <h2>7 &nbsp;NuGet-Paket nutzen (ConsoleTables)</h2>
+<pre>using ConsoleTables;
+
+var t = new ConsoleTable(
+          "Bezeichnung", "Kategorie", "Preis");
+
+foreach (var w in _werkzeuge)
+{
+  t.AddRow(w.Bezeichnung, w.Kategorie, w.Preis);
+}
+
+t.Write();</pre>
+    <div class="n">
+      Namespace <b>ConsoleTables</b> (Plural), Klasse <b>ConsoleTable</b> (Singular).<br><br>
+      Tabelle <b>vor</b> der Schleife anlegen, <code>Write()</code> danach.<br><br>
+      <code>using</code> vergessen &rarr; <b>CS0246</b>.
+    </div>
+  </div>
+
+  <div class="b">
+    <h2>8 &nbsp;XML-Dokumentation</h2>
+<pre>/// &lt;summary&gt;
+/// Haengt ein Werkzeug hinten an.
+/// Dubletten sind erlaubt.
+/// &lt;/summary&gt;
+/// &lt;param name="werkzeug"&gt;Neues Werkzeug.&lt;/param&gt;
+/// &lt;returns&gt;Anzahl Eintraege.&lt;/returns&gt;
+/// &lt;exception cref="ArgumentOutOfRangeException"&gt;
+/// bei Werten unter 1.&lt;/exception&gt;</pre>
+    <div class="n">
+      <code>///</code> direkt &uuml;ber Klasse / Property / Methode &rarr; erscheint in IntelliSense.<br><br>
+      Inhalt = was der <b>Name nicht sagt</b> (Einheit CHF, Sonderf&auml;lle, leere Liste).<br><br>
+      Code ge&auml;ndert &rarr; Kommentar mit&auml;ndern.
+    </div>
+  </div>
+
+  <div class="b">
+    <h2>9 &nbsp;Eigene Klassenbibliothek + Projektreferenz</h2>
+<pre>// 1) Neues Projekt: Class Library  -> RaumLib
+//    kein Main(), keine Console-Ausgabe
+// 2) Konsolenprojekt anlegen
+// 3) Rechtsklick Konsolenprojekt
+//      > Add > Reference > RaumLib
+// 4) in Program.cs:
+using RaumLib;</pre>
+    <div class="n">
+      <b>DLL</b> = Bibliothek, kein Einstiegspunkt, nicht startbar, wird referenziert.<br><br>
+      <b>EXE</b> = Anwendung mit <code>Main()</code>, startbar.<br><br>
+      Referenz ohne <code>using</code> &rarr; <b>CS0246</b>.
+    </div>
+  </div>
+
+</div>
+<div class="foot">Vorlage &mdash; eigene Fassung selbst schreiben</div>
+</div>
+
+<div class="page p2">
+<h1>LB2 OOP &mdash; Seite 2: Fakten, Begriffe, Ablauf</h1>
+<div class="cols">
+
+  <div class="box">
+    <h3>Selbstkontrolle &mdash; nach jeder Aufgabe</h3>
+    <ol>
+      <li><b>Aufgabentext Satz f&uuml;r Satz</b> lesen und jede Anforderung gegen den Code abhaken.</li>
+      <li><b>Alle Bezeichner</b> einmal bewusst lesen (Tippfehler!).</li>
+      <li><b>Ausgabe Zeichen f&uuml;r Zeichen</b> gegen die Musterausgabe vergleichen.</li>
+      <li>Bauen <b>und</b> laufen lassen, nicht nur bauen.</li>
+    </ol>
+  </div>
+
+  <div class="box">
+    <h3>Am Ende der Pr&uuml;fung</h3>
+    <ol>
+      <li>Alle Abgaben in den Ordner <b>&laquo;Abgabe&raquo;</b> auf dem Desktop der VM kopieren.</li>
+      <li>In <b>smartlearn</b> hochladen.</li>
+      <li>Unterlagen zur&uuml;ckgeben.</li>
+    </ol>
+  </div>
+
+  <div class="sec">Compiler-Fehler</div>
+  <table>
+    <tr><th>Code</th><th>Bedeutung &amp; Ursache</th></tr>
+    <tr><td><b>CS0246</b></td><td>Typ nicht gefunden &rarr; <code>using</code> oder Referenz fehlt</td></tr>
+    <tr><td><b>CS1729</b></td><td>kein Ktor mit 0 Argumenten &rarr; <code>base(...)</code> fehlt</td></tr>
+    <tr><td><b>CS0122</b></td><td>nicht zug&auml;nglich &rarr; falscher Zugriffsmodifikator</td></tr>
+    <tr><td><b>CS0664</b></td><td>Literal braucht <code>m</code> &rarr; <code>18.90m</code></td></tr>
+    <tr><td><b>CS1061</b></td><td>Methode/Property gibt es am Typ nicht</td></tr>
+    <tr><td><b>CS0029</b></td><td>Typ passt nicht &rarr; falscher R&uuml;ckgabewert</td></tr>
+    <tr><td><b>CS1503</b></td><td>Argument hat den falschen Typ</td></tr>
+  </table>
+
+  <div class="sec">Zugriffsmodifikatoren = Sichtbarkeit</div>
+  <table>
+    <tr><th></th><th>eigene Klasse</th><th>Subklasse</th><th>aussen</th></tr>
+    <tr><td><code>public</code></td><td class="c">ja</td><td class="c">ja</td><td class="c"><b>ja</b></td></tr>
+    <tr><td><code>protected</code></td><td class="c">ja</td><td class="c"><b>ja</b></td><td class="c">nein</td></tr>
+    <tr><td><code>private</code></td><td class="c">ja</td><td class="c"><b>nein</b></td><td class="c">nein</td></tr>
+  </table>
+  <div class="fact">
+    <p>Ohne Angabe ist ein Member <b>private</b>.</p>
+    <p>Sichtbarkeit, lesen/schreiben (<code>get</code>/<code>set</code>) und &uuml;berschreiben (<code>virtual</code>/<code>override</code>) sind <b>drei verschiedene</b> Dinge.</p>
+  </div>
+
+  <div class="sec">Merks&auml;tze</div>
+  <div class="fact">
+    <p><b>Geld = decimal</b>, Literal mit <code>m</code>. <code>double</code> rechnet binär und ungenau (<code>8391.599999999999</code>).</p>
+    <p><code>int</code> &rarr; <code>decimal</code> geht automatisch, <code>decimal</code> &harr; <code>double</code> nicht.</p>
+    <p>Reihenfolge beim <code>new</code>: <b>erst base, dann eigener K&ouml;rper.</b></p>
+    <p>Instanzmethode braucht ein Objekt; <code>Main</code> ist <code>static</code>.</p>
+    <p>&bdquo;L&auml;uft ohne Absturz&ldquo; ist nicht &bdquo;stimmt&ldquo;.</p>
+  </div>
+
+  <div class="sec">Begriffe &mdash; je ein Satz</div>
+  <div class="fact">
+    <p><b>Klasse</b> = Bauplan/Typ im Code. <b>Objekt</b> (Instanz, Entit&auml;t) = konkretes Exemplar davon im Speicher; aus einer Klasse beliebig viele.</p>
+    <p><b>Basisklasse</b> (Superklasse) = gibt Struktur weiter. <b>Abgeleitete Klasse</b> (Subklasse) = erbt sie und erg&auml;nzt Eigenes.</p>
+    <p><b>Generalisierung</b> = Gemeinsames nach oben in die Basisklasse ziehen. <b>Spezialisierung</b> = Subklasse verfeinert und erg&auml;nzt f&uuml;r ihren Fall.</p>
+    <p><b>Vererbung</b> dient der <b>Wiederverwendung</b> und einer <b>gemeinsamen Struktur</b>: gemeinsamer Code steht einmal in der Basisklasse.</p>
+    <p><b>Kapselung</b> (information hiding) = Felder privat, Zugriff nur &uuml;ber kontrollierte Schnittstelle. Zwei Gr&uuml;nde: <b>Zustand sch&uuml;tzen</b> (Validierung l&auml;sst sich nicht umgehen) und <b>Innenleben austauschbar</b> halten, ohne fremden Code zu brechen.</p>
+    <p><b>Property</b> gegen <b>Feld</b>: das Feld speichert, die Property kontrolliert den Zugang (read-only, berechnet, validiert).</p>
+    <p><b>Bibliothek</b> (DLL) hat kein <code>Main()</code> und ist nicht startbar; eine <b>Anwendung</b> (EXE) hat einen Einstiegspunkt und wird gestartet.</p>
+    <p><b>sealed</b> vor einer Klasse verbietet, von ihr zu erben: <code>public sealed class X</code>. Wer es versucht, bekommt einen Compilerfehler. Zweck: Klasse bewusst abschliessen, damit ihr Verhalten nicht ver&auml;ndert wird.</p>
+  </div>
+
+  <div class="sec">Visual Studio</div>
+  <div class="fact">
+    <p><b>NuGet:</b> Solution Explorer &rarr; Rechtsklick Projekt &rarr; <i>Manage NuGet Packages</i> &rarr; Reiter <b>Browse</b> &rarr; suchen &rarr; <i>Install</i> &rarr; ggf. <i>Preview Changes</i> / <i>I Accept</i>. Notausgang: <i>Tools &gt; NuGet Package Manager &gt; Package Manager Console</i> &rarr; <code>Install-Package Name</code>, oder <code>&lt;PackageReference Include="X" Version="1.0.0" /&gt;</code> von Hand in die <code>.csproj</code>.</p>
+    <p><b>Neues Projekt:</b> Rechtsklick Solution &rarr; <i>Add &gt; New Project</i> &rarr; <i>Class Library</i> bzw. <i>Console App</i>.</p>
+    <p><b>Projektreferenz:</b> Rechtsklick Projekt &rarr; <i>Add &gt; Project Reference</i> &rarr; H&auml;kchen.</p>
+    <p><b>Umbenennen</b> <code>Ctrl+R, R</code> &nbsp;&middot;&nbsp; <b>Formatieren</b> <code>Ctrl+K, Ctrl+D</code> &nbsp;&middot;&nbsp; <b>Starten</b> <code>F5</code>, ohne Debugger <code>Ctrl+F5</code>.</p>
+    <p>Erlaubte Seiten: <b>nuget.org</b>, <b>learn.microsoft.com</b>, <b>deepl.com</b>. Keine Fragen w&auml;hrend der Pr&uuml;fung.</p>
+  </div>
+
+  <div class="sec">Nicht pr&uuml;fungsrelevant</div>
+  <div class="fact">
+    <p>Polymorphismus, <code>virtual</code>/<code>override</code> im Detail, abstrakte Klassen, Interfaces, eigene generische Klassen, Array/Stack/Queue, Wert- gegen Referenztypen bei der &Uuml;bergabe, statische Methoden, JSON, Dekompilierung.</p>
+  </div>
+
+</div>
+<div class="foot">Vorlage &mdash; eigene Fassung selbst schreiben</div>
+</div>
+
+</body>
+</html>
