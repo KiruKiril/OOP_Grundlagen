@@ -3,6 +3,7 @@ namespace Fahrschule_Bibliothek;
 public class Fahrlehrer
 {
     private readonly List<string> kategorien;
+    private string name;
     private int stundenansatz;
 
     public Fahrlehrer(string name, int stundenansatz, List<string> kategorien)
@@ -13,7 +14,19 @@ public class Fahrlehrer
         this.kategorien = new List<string>(kategorien);
     }
 
-    public string Name { get; set; }
+    public string Name
+    {
+        get { return name; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                throw new ArgumentException("Der Name darf nicht leer sein.", nameof(value));
+            }
+
+            name = value;
+        }
+    }
 
     public int Stundenansatz
     {

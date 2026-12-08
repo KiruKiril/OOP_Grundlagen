@@ -2,6 +2,7 @@ namespace Fahrschule_Bibliothek;
 
 public class Fahrschule
 {
+    private string name;
     private readonly List<Fahrlehrer> lehrer = new List<Fahrlehrer>();
     private readonly List<Fahrschueler> schueler = new List<Fahrschueler>();
     private readonly List<Fahrzeug> fahrzeuge = new List<Fahrzeug>();
@@ -12,7 +13,19 @@ public class Fahrschule
         Name = name;
     }
 
-    public string Name { get; private set; }
+    public string Name
+    {
+        get { return name; }
+        private set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                throw new ArgumentException("Der Name darf nicht leer sein.", nameof(value));
+            }
+
+            name = value;
+        }
+    }
 
     public int AnzahlSchueler
     {
@@ -31,16 +44,31 @@ public class Fahrschule
 
     public void LehrerAnstellen(Fahrlehrer neuerLehrer)
     {
+        if (neuerLehrer == null)
+        {
+            throw new ArgumentNullException(nameof(neuerLehrer));
+        }
+
         lehrer.Add(neuerLehrer);
     }
 
     public void FahrzeugAufnehmen(Fahrzeug neuesFahrzeug)
     {
+        if (neuesFahrzeug == null)
+        {
+            throw new ArgumentNullException(nameof(neuesFahrzeug));
+        }
+
         fahrzeuge.Add(neuesFahrzeug);
     }
 
     public void StundePlanen(Fahrstunde stunde)
     {
+        if (stunde == null)
+        {
+            throw new ArgumentNullException(nameof(stunde));
+        }
+
         stundenplan.Add(stunde);
     }
 

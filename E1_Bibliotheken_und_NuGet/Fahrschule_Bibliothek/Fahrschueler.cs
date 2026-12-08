@@ -4,6 +4,7 @@ public class Fahrschueler
 {
     private readonly DateTimeOffset registriertAm = DateTimeOffset.Now;
     private readonly List<Fahrstunde> fahrstunden;
+    private string name;
     private string email;
 
     public Fahrschueler(string name, DateTimeOffset geburtsdatum)
@@ -24,7 +25,19 @@ public class Fahrschueler
         HatLernfahrausweis = hatLernfahrausweis;
     }
 
-    public string Name { get; set; }
+    public string Name
+    {
+        get { return name; }
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                throw new ArgumentException("Der Name darf nicht leer sein.", nameof(value));
+            }
+
+            name = value;
+        }
+    }
     public DateTimeOffset Geburtsdatum { get; set; }
     public bool HatLernfahrausweis { get; set; }
 
