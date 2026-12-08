@@ -5,7 +5,14 @@ namespace E1_Luca_Kiril.FremdesPaket;
 internal class Aufgabe1
 {
     // Test-IBAN aus der Spezifikation der Schweizer QR-Rechnung, kein echtes Konto.
+    // Es ist eine QR-IBAN (Institut-ID 31999), darum verlangt die Norm eine QR-Referenz.
     private const string TestIban = "CH4431999123000889012";
+
+    // Zahlen aus unserem Fallbeispiel in G2: Marco Bianchi kostet 90 Franken pro
+    // Stunde, eine Fahrstunde dauert 90 Minuten, macht 135 Franken pro Stunde.
+    private const int AnzahlFahrstunden = 3;
+    private const decimal PreisProFahrstunde = 135.00m;
+    private const string Rechnungsnummer = "20260042";
 
     public static void Ausfuehren()
     {
@@ -33,8 +40,12 @@ internal class Aufgabe1
         string pfad = Path.Combine(AppContext.BaseDirectory, "qr-rechnung.svg");
         File.WriteAllBytes(pfad, svg);
 
-        Console.WriteLine($"QR-Rechnung über {rechnung.Amount:N2} {rechnung.Currency} erstellt.");
-        Console.WriteLine($"{svg.Length} Bytes geschrieben nach {pfad}");
+        Console.WriteLine($"Rechnung von {rechnung.Creditor.Name} an {rechnung.Debtor.Name}");
+        Console.WriteLine($"Betrag: {rechnung.Amount:N2} {rechnung.Currency}");
+        Console.WriteLine($"QR-Referenz: {Payments.FormatQrReferenceNumber(rechnung.Reference)}");
+        Console.WriteLine($"Konto: {Payments.FormatIban(rechnung.Account)}");
+        Console.WriteLine($"\n{svg.Length} Bytes Einzahlungsschein geschrieben nach");
+        Console.WriteLine(pfad);
         Console.WriteLine();
     }
 
@@ -44,32 +55,34 @@ internal class Aufgabe1
         {
             Account = TestIban,
 
-            // Diese Test-IBAN ist eine QR-IBAN (IID 31999), darum verlangt die Norm
-            // zwingend eine QR-Referenz.
-            // TODO: entweder Reference mit Payments.CreateQRReference("...") setzen
-            //       (bis 26 Ziffern, die Prüfziffer rechnet die Bibliothek dazu),
-            //       oder eine normale IBAN nehmen, dann ist die Referenz freiwillig.
+            // Die Prüfziffer der 27-stelligen Referenz rechnet die Bibliothek dazu.
+            Reference = Payments.CreateQRReference(Rechnungsnummer),
 
-            // TODO: Rechnungssteller ergänzen (Name, Street, HouseNo, PostalCode, Town, CountryCode)
             Creditor = new Address
             {
-                Name = "",
+                Name = "Fahrschule Drive Easy",
+                Street = "Bahnhofstrasse",
+                HouseNo = "12",
+                PostalCode = "8001",
+                Town = "Zürich",
                 CountryCode = "CH"
             },
 
-            // TODO: Betrag der Rechnung setzen
-            Amount = 0m,
+            Amount = AnzahlFahrstunden * PreisProFahrstunde,
             Currency = "CHF",
 
-            // TODO: Rechnungsempfänger ergänzen
             Debtor = new Address
             {
-                Name = "",
+                Name = "Luca Rossi",
+                Street = "Seestrasse",
+                HouseNo = "44",
+                PostalCode = "8700",
+                Town = "Küsnacht",
                 CountryCode = "CH"
             },
 
-            // TODO: Zahlungszweck ergänzen
-            UnstructuredMessage = "",
+            UnstructuredMessage = $"{AnzahlFahrstunden} Fahrstunden à 90 Minuten, " +
+                                  $"Rechnung {Rechnungsnummer}",
 
             Format = new BillFormat
             {
