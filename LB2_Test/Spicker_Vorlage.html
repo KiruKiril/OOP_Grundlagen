@@ -14,7 +14,7 @@
   .b { break-inside: avoid; margin: 0 0 1.8mm 0; display: grid; grid-template-columns: 1fr 24mm; gap: 1.4mm; }
   .b.full { grid-template-columns: 1fr; }
   h2 { grid-column: 1 / -1; font-size: 6.6pt; margin: 0 0 .5mm 0; background: #000; color: #fff; padding: .3mm 1mm; font-weight: 700; }
-  pre { font-family: "SF Mono", Consolas, Menlo, monospace; font-size: 6.1pt; line-height: 1.17; margin: 0; white-space: pre; }
+  pre { font-family: "SF Mono", Consolas, Menlo, monospace; font-size: 5.85pt; line-height: 1.13; margin: 0; white-space: pre; }
   .n { font-size: 5.6pt; line-height: 1.22; color: #222; }
   .n b { font-weight: 700; }
   .k { color: #000; font-weight: 700; }
@@ -284,27 +284,45 @@ t.Write();</pre>
 
   <div class="b">
     <h2>9 &nbsp;Eigene Klassenbibliothek + Projektreferenz</h2>
-<pre>// 1) Rechtsklick auf die SOLUTION
-//      > Add > New Project
-//      > Class Library (C#)   -> RaumLib
-//    kein Main(), keine Console-Ausgabe
-// 2) genauso: Console App     -> RaumApp
-//    Dialog "Additional information":
-//    "Do not use top-level statements"
-//    ANKREUZEN, native AOT NICHT
-// 3) Rechtsklick RaumApp
-//      > Add > Project Reference > RaumLib
-// 4) in Program.cs:
-using RaumLib;
+<pre>// ===== Projekt RaumLib (Class Library) =====
+//       wird zu RaumLib.dll, kein Main()
+namespace RaumLib;
 
-// Add > Class erzeugt "internal class"!
-public class Hoersaal : Raum { }</pre>
+public class Raum          // public! nicht internal
+{
+  public string Bezeichnung { get; set; }
+
+  public Raum(string bezeichnung)
+  {
+    Bezeichnung = bezeichnung;
+  }
+}
+
+// ===== Projekt RaumApp (Console App) =====
+//       wird zu RaumApp.exe, hat Main()
+// vorher: Rechtsklick RaumApp
+//         > Add > Project Reference > RaumLib
+using RaumLib;             // ohne das: CS0246
+
+namespace RaumApp;
+
+internal class Program
+{
+  static void Main(string[] args)
+  {
+    Raum r = new Raum("B204");
+    Console.WriteLine(r.Bezeichnung);
+  }
+}</pre>
     <div class="n">
       <b>DLL</b> = Bibliothek, kein Einstiegspunkt, nicht startbar, wird referenziert.<br><br>
       <b>EXE</b> = Anwendung mit <code>Main()</code>, startbar.<br><br>
       Referenz ohne <code>using</code> &rarr; <b>CS0246</b>.<br><br>
-      <b>Add &gt; Class</b> erzeugt <code>internal</code>. Aus einem anderen Projekt dann <b>CS0122</b> &mdash; immer auf <code>public</code> aendern.<br><br>
-      Startprojekt muss die <b>Anwendung</b> sein, nicht die Bibliothek.
+      Zwei Schritte, <b>beide</b> noetig:<br>
+      1. <b>Projektreferenz</b> &rarr; sonst fehlt die DLL.<br>
+      2. <b><code>using</code></b> &rarr; sonst fehlt der <b>Namespace</b>.<br>
+      Jedes fuer sich fehlend gibt <b>CS0246</b>.<br><br>
+      Der <code>using</code> heisst wie der <b>Namespace</b>, nicht wie das Projekt.
     </div>
   </div>
 
@@ -373,7 +391,6 @@ public class Hoersaal : Raum { }</pre>
     <p><b>Projekte liegen unter</b> <code>C:\Users\...\source\repos\</code>.</p>
     <p><b>Projektreferenz:</b> Rechtsklick Projekt &rarr; <i>Add &gt; Project Reference</i> &rarr; H&auml;kchen.</p>
     <p><b>Umbenennen</b> <code>Ctrl+R, R</code> &nbsp;&middot;&nbsp; <b>Formatieren</b> <code>Ctrl+K, Ctrl+D</code> &nbsp;&middot;&nbsp; <b>Starten</b> <code>F5</code>, ohne Debugger <code>Ctrl+F5</code>.</p>
-    <p>Erlaubte Seiten: <b>nuget.org</b>, <b>learn.microsoft.com</b>, <b>deepl.com</b>. Keine Fragen w&auml;hrend der Pr&uuml;fung.</p>
   </div>
 
   <div class="sec">Liste vom Basisklassen-Typ</div>
