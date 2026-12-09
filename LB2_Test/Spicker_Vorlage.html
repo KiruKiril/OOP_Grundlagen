@@ -228,11 +228,20 @@ Console.WriteLine("Alter: " + g1.AlterJahre);
 
 Console.WriteLine(gefunden == null
   ? "nichts gefunden"
-  : gefunden.Seriennummer);</pre>
+  : gefunden.Seriennummer);
+
+// Ternaer INNERHALB $"..." -> Klammern!
+Console.WriteLine(
+  $"{r.Bezeichnung}: {r.Sitzplaetze} Plaetze, " +
+  $"{(r.IstGross ? "grosser Raum" : "kleiner Raum")}");</pre>
     <div class="n">
       <code>$"..."</code> + <code>{}</code> = Interpolation.<br><br>
       <code>:F2</code> = zwei Dezimalstellen, geh&ouml;rt <b>nur</b> an die Ausgabe, nie in <code>return</code>.<br><br>
-      <code>?:</code> = wenn ? dann : sonst.
+      <code>?:</code> = wenn ? dann : sonst.<br><br>
+      Ternaer in <code>$"..."</code> <b>immer klammern</b>, sonst <b>CS8361</b> &mdash; das <code>:</code> wird sonst als Formatangabe gelesen.<br><br>
+      <code>'x'</code> = <b>ein Zeichen</b> (char). Text immer <code>"..."</code>, sonst <b>CS1012</b>.<br><br>
+      <code>string + int</code> wandelt automatisch &mdash; <b>kein</b> <code>.ToString()</code> noetig.<br><br>
+      Leerzeichen entstehen nicht von selbst, sie gehoeren in die Textstuecke.
     </div>
   </div>
 
@@ -275,17 +284,27 @@ t.Write();</pre>
 
   <div class="b">
     <h2>9 &nbsp;Eigene Klassenbibliothek + Projektreferenz</h2>
-<pre>// 1) Neues Projekt: Class Library  -> RaumLib
+<pre>// 1) Rechtsklick auf die SOLUTION
+//      > Add > New Project
+//      > Class Library (C#)   -> RaumLib
 //    kein Main(), keine Console-Ausgabe
-// 2) Konsolenprojekt anlegen
-// 3) Rechtsklick Konsolenprojekt
-//      > Add > Reference > RaumLib
+// 2) genauso: Console App     -> RaumApp
+//    Dialog "Additional information":
+//    "Do not use top-level statements"
+//    ANKREUZEN, native AOT NICHT
+// 3) Rechtsklick RaumApp
+//      > Add > Project Reference > RaumLib
 // 4) in Program.cs:
-using RaumLib;</pre>
+using RaumLib;
+
+// Add > Class erzeugt "internal class"!
+public class Hoersaal : Raum { }</pre>
     <div class="n">
       <b>DLL</b> = Bibliothek, kein Einstiegspunkt, nicht startbar, wird referenziert.<br><br>
       <b>EXE</b> = Anwendung mit <code>Main()</code>, startbar.<br><br>
-      Referenz ohne <code>using</code> &rarr; <b>CS0246</b>.
+      Referenz ohne <code>using</code> &rarr; <b>CS0246</b>.<br><br>
+      <b>Add &gt; Class</b> erzeugt <code>internal</code>. Aus einem anderen Projekt dann <b>CS0122</b> &mdash; immer auf <code>public</code> aendern.<br><br>
+      Startprojekt muss die <b>Anwendung</b> sein, nicht die Bibliothek.
     </div>
   </div>
 
@@ -307,6 +326,9 @@ using RaumLib;</pre>
     <tr><td><b>CS1061</b></td><td>Methode/Property gibt es am Typ nicht</td></tr>
     <tr><td><b>CS0029</b></td><td>Typ passt nicht &rarr; falscher R&uuml;ckgabewert</td></tr>
     <tr><td><b>CS1503</b></td><td>Argument hat den falschen Typ</td></tr>
+    <tr><td><b>CS8361</b></td><td>Ternaer in <code>$"..."</code> nicht geklammert</td></tr>
+    <tr><td><b>CS1012</b></td><td><code>'...'</code> statt <code>"..."</code> fuer Text</td></tr>
+    <tr><td><b>CS1061</b></td><td>auch: Subklassen-Methode ueber Basisklassen-Typ</td></tr>
   </table>
 
   <div class="sec">Zugriffsmodifikatoren = Sichtbarkeit</div>
@@ -317,7 +339,7 @@ using RaumLib;</pre>
     <tr><td><code>private</code></td><td class="c">ja</td><td class="c"><b>nein</b></td><td class="c">nein</td></tr>
   </table>
   <div class="fact">
-    <p>Ohne Angabe ist ein Member <b>private</b>.</p>
+    <p>Ohne Angabe ist ein Member <b>private</b>. Gilt auch fuer <b>ganze Klassen</b>: <code>internal</code> = nur im eigenen Projekt sichtbar, aus einem anderen Projekt <b>CS0122</b>.</p>
     <p>Sichtbarkeit, lesen/schreiben (<code>get</code>/<code>set</code>) und &uuml;berschreiben (<code>virtual</code>/<code>override</code>) sind <b>drei verschiedene</b> Dinge.</p>
   </div>
 
@@ -345,11 +367,35 @@ using RaumLib;</pre>
   <div class="sec">Visual Studio</div>
   <div class="fact">
     <p><b>NuGet:</b> Solution Explorer &rarr; Rechtsklick Projekt &rarr; <i>Manage NuGet Packages</i> &rarr; Reiter <b>Browse</b> &rarr; suchen &rarr; <i>Install</i> &rarr; ggf. <i>Preview Changes</i> / <i>I Accept</i>. Notausgang: <i>Tools &gt; NuGet Package Manager &gt; Package Manager Console</i> &rarr; <code>Install-Package Name</code>, oder <code>&lt;PackageReference Include="X" Version="1.0.0" /&gt;</code> von Hand in die <code>.csproj</code>.</p>
-    <p><b>Neues Projekt:</b> Rechtsklick Solution &rarr; <i>Add &gt; New Project</i> &rarr; <i>Class Library</i> bzw. <i>Console App</i>.</p>
+    <p><b>Neues Projekt:</b> Rechtsklick Solution &rarr; <i>Add &gt; New Project</i> &rarr; <i>Class Library</i> bzw. <i>Console App</i>, jeweils die <b>C#</b>-Vorlage. Im Dialog <i>Additional information</i>: <b>&bdquo;Do not use top-level statements&ldquo; ankreuzen</b>, <i>native AOT</i> leer lassen.</p>
+    <p><b>Neue Klasse:</b> Rechtsklick Projekt &rarr; <i>Add &gt; Class</i> &mdash; kommt als <code>internal</code> heraus, auf <code>public</code> aendern. Die drei erzeugten <code>using</code> koennen weg.</p>
+    <p><b>Startprojekt:</b> steht <b>fett</b> im Solution Explorer. Rechtsklick &rarr; <i>Set as Startup Project</i>. Eine Bibliothek laesst sich nicht starten.</p>
+    <p><b>Projekte liegen unter</b> <code>C:\Users\...\source\repos\</code>.</p>
     <p><b>Projektreferenz:</b> Rechtsklick Projekt &rarr; <i>Add &gt; Project Reference</i> &rarr; H&auml;kchen.</p>
     <p><b>Umbenennen</b> <code>Ctrl+R, R</code> &nbsp;&middot;&nbsp; <b>Formatieren</b> <code>Ctrl+K, Ctrl+D</code> &nbsp;&middot;&nbsp; <b>Starten</b> <code>F5</code>, ohne Debugger <code>Ctrl+F5</code>.</p>
     <p>Erlaubte Seiten: <b>nuget.org</b>, <b>learn.microsoft.com</b>, <b>deepl.com</b>. Keine Fragen w&auml;hrend der Pr&uuml;fung.</p>
   </div>
+
+  <div class="sec">Liste vom Basisklassen-Typ</div>
+  <div class="b">
+    <h2>10 &nbsp;Liste vom Basisklassen-Typ</h2>
+<pre>List&lt;Mitarbeiter&gt; alle = new List&lt;Mitarbeiter&gt;();
+alle.Add(i1);       // Innendienst
+alle.Add(a1);       // Aussendienst
+
+foreach (Mitarbeiter m in alle)
+{
+  m.Anzeigen();              // geht
+  m.BerechneGrundlohn();     // geht
+  // m.BerechneMonatslohn(); // CS1061
+}</pre>
+    <div class="n">
+      Objekte <b>verschiedener Subklassen</b> in einer Liste vom Basisklassen-Typ.<br><br>
+      Ueber die Variable siehst du nur, was die <b>Basisklasse</b> kennt.<br><br>
+      Subklassen-Methode &rarr; <b>CS1061</b>, auch wenn das Objekt sie hat. Ohne <code>virtual</code>/<code>override</code> geht das nicht.
+    </div>
+  </div>
+
 
 </div>
 <div class="foot">Vorlage &mdash; eigene Fassung selbst schreiben</div>
