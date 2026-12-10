@@ -9,12 +9,13 @@
   body { margin: 0; font-family: "Helvetica Neue", Arial, sans-serif; color: #000; background: #fff; }
   .page { width: 196mm; height: 281mm; padding: 0; overflow: hidden; position: relative; }
   .page + .page { page-break-before: always; margin-top: 6mm; border-top: 1px dashed #bbb; padding-top: 4mm; }
+  @media print { .page + .page { margin-top: 0; border-top: none; padding-top: 0; } .page { height: 281mm; } }
   h1 { font-size: 8.5pt; margin: 0 0 1.5mm 0; text-transform: uppercase; letter-spacing: .4pt; border-bottom: 1.2pt solid #000; padding-bottom: .6mm; }
   .cols { column-count: 2; column-gap: 4.5mm; column-rule: .4pt solid #ccc; }
-  .b { break-inside: avoid; margin: 0 0 1.8mm 0; display: grid; grid-template-columns: 1fr 24mm; gap: 1.4mm; }
+  .b { break-inside: avoid; margin: 0 0 1.3mm 0; display: grid; grid-template-columns: 1fr 24mm; gap: 1.4mm; }
   .b.full { grid-template-columns: 1fr; }
   h2 { grid-column: 1 / -1; font-size: 6.6pt; margin: 0 0 .5mm 0; background: #000; color: #fff; padding: .3mm 1mm; font-weight: 700; }
-  pre { font-family: "SF Mono", Consolas, Menlo, monospace; font-size: 5.85pt; line-height: 1.13; margin: 0; white-space: pre; }
+  pre { font-family: Consolas, "SF Mono", Menlo, monospace; font-size: 5.9pt; line-height: 1.13; margin: 0; white-space: pre; }
   .n { font-size: 5.6pt; line-height: 1.22; color: #222; }
   .n b { font-weight: 700; }
   .k { color: #000; font-weight: 700; }
@@ -164,15 +165,6 @@ public Geraet Suchen(string seriennummer)
   return gefunden;
 }
 
-public int AnzahlProHersteller(string h)
-{
-  int anzahl = 0;
-  foreach (Geraet g in _geraete)
-  {
-    if (g.Hersteller == h) { anzahl++; }
-  }
-  return anzahl;
-}
 </pre>
     <div class="n">
       <code>.Add()</code> anh&auml;ngen,<br>
@@ -215,37 +207,12 @@ public int AnzahlProHersteller(string h)
     </div>
   </div>
 
-  <div class="b">
-    <h2>6 &nbsp;Ausgabe formatieren</h2>
-<pre>Console.WriteLine(
-  $"{Personalnummer} {Name}: " +
-  $"Grundlohn {Grundlohn:F2} CHF");
-
-Console.WriteLine("Alter: " + g1.AlterJahre);
-
-Console.WriteLine(gefunden == null
-  ? "nichts gefunden"
-  : gefunden.Seriennummer);
-
-// Ternaer INNERHALB $"..." -> Klammern!
-Console.WriteLine(
-  $"{r.Bezeichnung}: {r.Sitzplaetze} Plaetze, " +
-  $"{(r.IstGross ? "grosser Raum" : "kleiner Raum")}");</pre>
-    <div class="n">
-      <code>$"..."</code> + <code>{}</code> = Interpolation.<br><br>
-      <code>:F2</code> = zwei Dezimalstellen, geh&ouml;rt <b>nur</b> an die Ausgabe, nie in <code>return</code>.<br><br>
-      <code>?:</code> = wenn ? dann : sonst.<br><br>
-      Ternaer in <code>$"..."</code> <b>immer klammern</b>, sonst <b>CS8361</b> &mdash; das <code>:</code> wird sonst als Formatangabe gelesen.<br><br>
-      <code>'x'</code> = <b>ein Zeichen</b> (char). Text immer <code>"..."</code>, sonst <b>CS1012</b>.<br><br>
-      <code>string + int</code> wandelt automatisch &mdash; <b>kein</b> <code>.ToString()</code> noetig.<br><br>
-      Leerzeichen entstehen nicht von selbst, sie gehoeren in die Textstuecke.
-    </div>
-  </div>
+  
 
   
 
   <div class="b">
-    <h2>7 &nbsp;XML-Dokumentation</h2>
+    <h2>6 &nbsp;XML-Dokumentation</h2>
 <pre>/// &lt;summary&gt;
 /// Eine Lieferung mit Gewicht und Kosten.
 /// &lt;/summary&gt;
@@ -309,7 +276,7 @@ public class Lieferung
   </div>
 
   <div class="b">
-    <h2>8 &nbsp;Eigene Klassenbibliothek + Projektreferenz</h2>
+    <h2>7 &nbsp;Eigene Klassenbibliothek + Projektreferenz</h2>
 <pre>// ===== Projekt RaumLib (Class Library) =====
 //       wird zu RaumLib.dll, kein Main()
 namespace RaumLib;
@@ -438,7 +405,7 @@ public class Hoersaal : Raum { }
 
   <div class="sec">Liste vom Basisklassen-Typ</div>
   <div class="b">
-    <h2>9 &nbsp;Liste vom Basisklassen-Typ</h2>
+    <h2>8 &nbsp;Liste vom Basisklassen-Typ</h2>
 <pre>List&lt;Mitarbeiter&gt; alle = new List&lt;Mitarbeiter&gt;();
 alle.Add(i1);       // Innendienst
 alle.Add(a1);       // Aussendienst
@@ -453,6 +420,34 @@ foreach (Mitarbeiter m in alle)
       Objekte <b>verschiedener Subklassen</b> in einer Liste vom Basisklassen-Typ.<br><br>
       Ueber die Variable siehst du nur, was die <b>Basisklasse</b> kennt.<br><br>
       Subklassen-Methode &rarr; <b>CS1061</b>, auch wenn das Objekt sie hat. Ohne <code>virtual</code>/<code>override</code> geht das nicht.
+    </div>
+  </div>
+
+  <div class="sec">Ausgabe formatieren</div>
+  <div class="b">
+    <h2>9 &nbsp;Ausgabe formatieren</h2>
+<pre>Console.WriteLine(
+  $"{Personalnummer} {Name}: " +
+  $"Grundlohn {Grundlohn:F2} CHF");
+
+Console.WriteLine("Alter: " + g1.AlterJahre);
+
+Console.WriteLine(gefunden == null
+  ? "nichts gefunden"
+  : gefunden.Seriennummer);
+
+// Ternaer INNERHALB $"..." -> Klammern!
+Console.WriteLine(
+  $"{r.Bezeichnung}: {r.Sitzplaetze} Plaetze, " +
+  $"{(r.IstGross ? "grosser Raum" : "kleiner Raum")}");</pre>
+    <div class="n">
+      <code>$"..."</code> + <code>{}</code> = Interpolation.<br><br>
+      <code>:F2</code> = zwei Dezimalstellen, geh&ouml;rt <b>nur</b> an die Ausgabe, nie in <code>return</code>.<br><br>
+      <code>?:</code> = wenn ? dann : sonst.<br><br>
+      Ternaer in <code>$"..."</code> <b>immer klammern</b>, sonst <b>CS8361</b> &mdash; das <code>:</code> wird sonst als Formatangabe gelesen.<br><br>
+      <code>'x'</code> = <b>ein Zeichen</b> (char). Text immer <code>"..."</code>, sonst <b>CS1012</b>.<br><br>
+      <code>string + int</code> wandelt automatisch &mdash; <b>kein</b> <code>.ToString()</code> noetig.<br><br>
+      Leerzeichen entstehen nicht von selbst, sie gehoeren in die Textstuecke.
     </div>
   </div>
 
