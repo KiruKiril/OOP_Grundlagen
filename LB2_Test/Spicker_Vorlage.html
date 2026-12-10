@@ -173,16 +173,7 @@ public int AnzahlProHersteller(string h)
   }
   return anzahl;
 }
-
-public double Durchschnittsalter()
-{
-  double summe = 0;
-  foreach (Geraet g in _geraete)
-  {
-    summe = summe + g.AlterJahre;
-  }
-  return summe / _geraete.Count;
-}</pre>
+</pre>
     <div class="n">
       <code>.Add()</code> anh&auml;ngen,<br>
       <code>.Count</code> Anzahl.<br><br>
@@ -273,18 +264,43 @@ t.Write();</pre>
 
   <div class="b">
     <h2>8 &nbsp;XML-Dokumentation</h2>
-<pre>/// &lt;summary&gt;
-/// Haengt ein Werkzeug hinten an.
-/// Dubletten sind erlaubt.
+<pre>// Cursor ueber das Element, /// tippen
+// -> Visual Studio baut das Geruest selbst
+
+/// &lt;summary&gt;
+/// Eine Lieferung mit Gewicht und Kosten.
 /// &lt;/summary&gt;
-/// &lt;param name="werkzeug"&gt;Neues Werkzeug.&lt;/param&gt;
-/// &lt;returns&gt;Anzahl Eintraege.&lt;/returns&gt;
-/// &lt;exception cref="ArgumentOutOfRangeException"&gt;
-/// bei Werten unter 1.&lt;/exception&gt;</pre>
+public class Lieferung
+{
+  /// &lt;summary&gt;
+  /// Gewicht in Kilogramm, erlaubt 0.1 bis 31.5.
+  /// &lt;/summary&gt;
+  /// &lt;exception cref="ArgumentOutOfRangeException"&gt;
+  /// wenn das Gewicht ausserhalb liegt.&lt;/exception&gt;
+  public decimal GewichtKg { get; set; }
+
+  /// &lt;summary&gt;
+  /// Erzeugt eine Lieferung mit Standardgewicht 1.0 kg.
+  /// &lt;/summary&gt;
+  /// &lt;param name="nummer"&gt;Nummer der Sendung.&lt;/param&gt;
+  public Lieferung(string nummer) { ... }
+
+  /// &lt;summary&gt;
+  /// Berechnet die Versandkosten.
+  /// &lt;/summary&gt;
+  /// &lt;param name="zuschlag"&gt;Aufschlag in CHF.&lt;/param&gt;
+  /// &lt;returns&gt;Gesamtkosten in CHF.&lt;/returns&gt;
+  public decimal Versandkosten(decimal zuschlag) { ... }
+}</pre>
     <div class="n">
-      <code>///</code> direkt &uuml;ber Klasse / Property / Methode &rarr; erscheint in IntelliSense.<br><br>
-      Inhalt = was der <b>Name nicht sagt</b> (Einheit CHF, Sonderf&auml;lle, leere Liste).<br><br>
-      Code ge&auml;ndert &rarr; Kommentar mit&auml;ndern.
+      <b>Welches Tag wohin:</b><br>
+      <code>summary</code> &rarr; immer, ueber jedes Element.<br>
+      <code>param</code> &rarr; einer <b>pro Parameter</b>, Name exakt gleich.<br>
+      <code>returns</code> &rarr; nur wenn nicht <code>void</code>.<br>
+      <code>exception cref</code> &rarr; pro <code>throw</code> im Element.<br><br>
+      Inhalt = was der <b>Name nicht sagt</b>: Einheit, Grenzwerte, Standardwert, Sonderfall.<br><br>
+      Wertlos: &bdquo;Gibt das Gewicht zurueck.&ldquo;<br>
+      Punkt wert: &bdquo;Gewicht in kg, 0.1 bis 31.5.&ldquo;
     </div>
   </div>
 
