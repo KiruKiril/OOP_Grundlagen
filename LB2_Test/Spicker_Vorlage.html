@@ -31,7 +31,7 @@
   code { font-family: Consolas, Menlo, monospace; font-size: 5.7pt; }
   .p2 table { font-size: 7.3pt; }
   .p2 th { font-size: 7.1pt; }
-  .p2 .fact { font-size: 7.5pt; line-height: 1.3; margin-bottom: 2.4mm; }
+  .p2 .fact { font-size: 7.1pt; line-height: 1.26; margin-bottom: 2mm; }
   .p2 .sec { font-size: 8.2pt; margin-bottom: 1mm; }
   .p2 ol, .p2 ul { font-size: 7.5pt; line-height: 1.38; }
   .p2 .box h3 { font-size: 8.2pt; }
@@ -376,10 +376,18 @@ internal class Program
     <p><b>Basisklasse</b> (Superklasse) = gibt Struktur weiter. <b>Abgeleitete Klasse</b> (Subklasse) = erbt sie und erg&auml;nzt Eigenes.</p>
     <p><b>Generalisierung</b> = Gemeinsames nach oben in die Basisklasse ziehen. <b>Spezialisierung</b> = Subklasse verfeinert und erg&auml;nzt f&uuml;r ihren Fall.</p>
     <p><b>Vererbung</b> dient der <b>Wiederverwendung</b> und einer <b>gemeinsamen Struktur</b>: gemeinsamer Code steht einmal in der Basisklasse.</p>
-    <p><b>Kapselung</b> (information hiding) = Felder privat, Zugriff nur &uuml;ber kontrollierte Schnittstelle. Zwei Gr&uuml;nde: <b>Zustand sch&uuml;tzen</b> (Validierung l&auml;sst sich nicht umgehen) und <b>Innenleben austauschbar</b> halten, ohne fremden Code zu brechen.</p>
+    <p><b>Kapselung</b> (information hiding) = Felder privat, Zugriff nur &uuml;ber kontrollierte Schnittstelle. Zwei Gr&uuml;nde: <b>Zustand sch&uuml;tzen</b> (Validierung l&auml;sst sich nicht umgehen) und <b>Innenleben austauschbar</b> halten, ohne fremden Code zu brechen. <b>Code dazu: Block 1 auf Seite 1</b> &mdash; <code>_baujahr</code> privat, einziger Weg hinein ist der pruefende Setter.</p>
     <p><b>Property</b> gegen <b>Feld</b>: das Feld speichert, die Property kontrolliert den Zugang (read-only, berechnet, validiert).</p>
     <p><b>Bibliothek</b> (DLL) hat kein <code>Main()</code> und ist nicht startbar; eine <b>Anwendung</b> (EXE) hat einen Einstiegspunkt und wird gestartet.</p>
-    <p><b>sealed</b> vor einer Klasse verbietet, von ihr zu erben: <code>public sealed class X</code>. Wer es versucht, bekommt einen Compilerfehler. Zweck: Klasse bewusst abschliessen, damit ihr Verhalten nicht ver&auml;ndert wird.</p>
+    <p><b>sealed</b> vor einer Klasse verbietet, <b>von ihr zu erben</b>. Zweck: Klasse bewusst abschliessen, damit ihr Verhalten nicht durch Unterklassen ver&auml;ndert wird. Beispiel aus .NET: <code>string</code> ist <code>sealed</code>.</p>
+    <pre style="margin:.8mm 0 .8mm 0;">public sealed class Raum
+{
+  public string Bezeichnung { get; set; }
+}
+
+public class Hoersaal : Raum { }
+// error CS0509: 'Hoersaal': cannot
+// derive from sealed type 'Raum'</pre>
   </div>
 
   <div class="sec">Visual Studio</div>
