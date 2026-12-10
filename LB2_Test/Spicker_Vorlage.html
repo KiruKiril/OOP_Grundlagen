@@ -242,57 +242,61 @@ Console.WriteLine(
     </div>
   </div>
 
-  <div class="b">
-    <h2>7 &nbsp;NuGet-Paket nutzen (ConsoleTables)</h2>
-<pre>using ConsoleTables;
-
-var t = new ConsoleTable(
-          "Bezeichnung", "Kategorie", "Preis");
-
-foreach (var w in _werkzeuge)
-{
-  t.AddRow(w.Bezeichnung, w.Kategorie, w.Preis);
-}
-
-t.Write();</pre>
-    <div class="n">
-      Namespace <b>ConsoleTables</b> (Plural), Klasse <b>ConsoleTable</b> (Singular).<br><br>
-      Tabelle <b>vor</b> der Schleife anlegen, <code>Write()</code> danach.<br><br>
-      <code>using</code> vergessen &rarr; <b>CS0246</b>.
-    </div>
-  </div>
+  
 
   <div class="b">
-    <h2>8 &nbsp;XML-Dokumentation</h2>
-<pre>// Cursor ueber das Element, /// tippen
-// -> Visual Studio baut das Geruest selbst
-
-/// &lt;summary&gt;
+    <h2>7 &nbsp;XML-Dokumentation</h2>
+<pre>/// &lt;summary&gt;
 /// Eine Lieferung mit Gewicht und Kosten.
 /// &lt;/summary&gt;
 public class Lieferung
 {
+  private decimal _gewichtKg;
+
+  /// &lt;summary&gt;Nummer der Sendung.&lt;/summary&gt;
+  public string Nummer { get; set; }
+
   /// &lt;summary&gt;
   /// Gewicht in Kilogramm, erlaubt 0.1 bis 31.5.
   /// &lt;/summary&gt;
   /// &lt;exception cref="ArgumentOutOfRangeException"&gt;
   /// wenn das Gewicht ausserhalb liegt.&lt;/exception&gt;
-  public decimal GewichtKg { get; set; }
+  public decimal GewichtKg
+  {
+    get { return _gewichtKg; }
+    set
+    {
+      if (value &lt; 0.1m || value &gt; 31.5m)
+      {
+        throw new ArgumentOutOfRangeException(
+          nameof(value), "0.1 bis 31.5 kg");
+      }
+      _gewichtKg = value;
+    }
+  }
 
   /// &lt;summary&gt;
-  /// Erzeugt eine Lieferung mit Standardgewicht 1.0 kg.
+  /// Erzeugt eine Lieferung, Standardgewicht 1.0 kg.
   /// &lt;/summary&gt;
   /// &lt;param name="nummer"&gt;Nummer der Sendung.&lt;/param&gt;
-  public Lieferung(string nummer) { ... }
+  public Lieferung(string nummer)
+  {
+    Nummer = nummer;
+    GewichtKg = 1.0m;
+  }
 
   /// &lt;summary&gt;
   /// Berechnet die Versandkosten.
   /// &lt;/summary&gt;
   /// &lt;param name="zuschlag"&gt;Aufschlag in CHF.&lt;/param&gt;
   /// &lt;returns&gt;Gesamtkosten in CHF.&lt;/returns&gt;
-  public decimal Versandkosten(decimal zuschlag) { ... }
+  public decimal Versandkosten(decimal zuschlag)
+  {
+    return 8.50m + zuschlag;
+  }
 }</pre>
     <div class="n">
+      Cursor ueber das Element, <code>///</code> tippen &rarr; Visual Studio baut das Geruest selbst.<br><br>
       <b>Welches Tag wohin:</b><br>
       <code>summary</code> &rarr; immer, ueber jedes Element.<br>
       <code>param</code> &rarr; einer <b>pro Parameter</b>, Name exakt gleich.<br>
@@ -305,7 +309,7 @@ public class Lieferung
   </div>
 
   <div class="b">
-    <h2>9 &nbsp;Eigene Klassenbibliothek + Projektreferenz</h2>
+    <h2>8 &nbsp;Eigene Klassenbibliothek + Projektreferenz</h2>
 <pre>// ===== Projekt RaumLib (Class Library) =====
 //       wird zu RaumLib.dll, kein Main()
 namespace RaumLib;
@@ -434,7 +438,7 @@ public class Hoersaal : Raum { }
 
   <div class="sec">Liste vom Basisklassen-Typ</div>
   <div class="b">
-    <h2>10 &nbsp;Liste vom Basisklassen-Typ</h2>
+    <h2>9 &nbsp;Liste vom Basisklassen-Typ</h2>
 <pre>List&lt;Mitarbeiter&gt; alle = new List&lt;Mitarbeiter&gt;();
 alle.Add(i1);       // Innendienst
 alle.Add(a1);       // Aussendienst
@@ -449,6 +453,27 @@ foreach (Mitarbeiter m in alle)
       Objekte <b>verschiedener Subklassen</b> in einer Liste vom Basisklassen-Typ.<br><br>
       Ueber die Variable siehst du nur, was die <b>Basisklasse</b> kennt.<br><br>
       Subklassen-Methode &rarr; <b>CS1061</b>, auch wenn das Objekt sie hat. Ohne <code>virtual</code>/<code>override</code> geht das nicht.
+    </div>
+  </div>
+
+  <div class="sec">NuGet-Paket</div>
+  <div class="b">
+    <h2>10 &nbsp;NuGet-Paket nutzen (ConsoleTables)</h2>
+<pre>using ConsoleTables;
+
+var t = new ConsoleTable(
+          "Bezeichnung", "Kategorie", "Preis");
+
+foreach (var w in _werkzeuge)
+{
+  t.AddRow(w.Bezeichnung, w.Kategorie, w.Preis);
+}
+
+t.Write();</pre>
+    <div class="n">
+      Namespace <b>ConsoleTables</b> (Plural), Klasse <b>ConsoleTable</b> (Singular).<br><br>
+      Tabelle <b>vor</b> der Schleife anlegen, <code>Write()</code> danach.<br><br>
+      <code>using</code> vergessen &rarr; <b>CS0246</b>.
     </div>
   </div>
 
