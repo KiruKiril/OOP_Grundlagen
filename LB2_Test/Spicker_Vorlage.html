@@ -50,26 +50,32 @@
     <h2>1 &nbsp;Klasse, Properties, Validierung, berechneter Wert</h2>
 <pre>public class Geraet
 {
+  // Auto-Property: Tuer da, aber ungeprueft
   public string Seriennummer { get; set; }
-  public string Hersteller { get; set; }
 
+  // SO NICHT -- oeffentliches Feld,
+  // KEINE Kapselung, kein Pruefpunkt:
+  // public int Baujahr;   // = 2050 geht durch
+
+  // KAPSELUNG, Teil 1: Feld privat ...
   private int _baujahr;
 
+  // ... Teil 2: Zugriff nur ueber die Property
   public int Baujahr
   {
     get { return _baujahr; }
     set
     {
-      if (value &gt; DateTime.Now.Year)
+      if (value &gt; DateTime.Now.Year)   // nicht umgehbar
       {
         throw new ArgumentOutOfRangeException(
           nameof(value), "nicht in Zukunft");
       }
-      _baujahr = value;
+      _baujahr = value;       // einziger Weg ins Feld
     }
   }
 
-  public int AlterJahre
+  public int AlterJahre       // berechnet, nur lesbar
   {
     get { return DateTime.Now.Year - Baujahr; }
   }
