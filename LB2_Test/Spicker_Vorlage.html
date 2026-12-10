@@ -346,7 +346,8 @@ internal class Program
     <tr><td><b>CS0246</b></td><td>Typ nicht gefunden &rarr; <code>using</code> oder Referenz fehlt</td></tr>
     <tr><td><b>CS1729</b></td><td>kein Ktor mit 0 Argumenten &rarr; <code>base(...)</code> fehlt</td></tr>
     <tr><td><b>CS0122</b></td><td>nicht zug&auml;nglich &rarr; falscher Zugriffsmodifikator</td></tr>
-    <tr><td><b>CS0664</b></td><td>Literal braucht <code>m</code> &rarr; <code>18.90m</code></td></tr>
+    <tr><td><b>CS0664</b></td><td><code>decimal x = 18.90;</code> &rarr; <code>m</code> anhaengen</td></tr>
+    <tr><td><b>CS0019</b></td><td><code>decimal</code> mit <code>double</code> verglichen &rarr; <code>m</code> anhaengen</td></tr>
     <tr><td><b>CS1061</b></td><td>Methode/Property gibt es am Typ nicht</td></tr>
     <tr><td><b>CS0029</b></td><td>Typ passt nicht &rarr; falscher R&uuml;ckgabewert</td></tr>
     <tr><td><b>CS1503</b></td><td>Argument hat den falschen Typ</td></tr>
@@ -369,7 +370,15 @@ internal class Program
 
   <div class="sec">Merks&auml;tze</div>
   <div class="fact">
-    <p><b>Geld = decimal</b>, Literal mit <code>m</code>. <code>double</code> rechnet binär und ungenau (<code>8391.599999999999</code>).</p>
+    <p><b>Geld = decimal</b>, <b>jedes</b> Literal mit <code>m</code>. <code>double</code> rechnet binaer und ungenau (<code>8391.599999999999</code>). Ohne <code>m</code> ist eine Kommazahl immer <code>double</code> &mdash; auch im <b>Vergleich</b>, nicht nur bei der Zuweisung:</p>
+    <pre style="margin:.8mm 0 1mm 0;">decimal preis = 18.90;    // CS0664
+decimal preis = 18.90m;   // richtig
+
+if (value &lt; 0.1  || value &gt; 31.5)  // CS0019
+if (value &lt; 0.1m || value &gt; 31.5m) // richtig
+
+// CS0019: Operator '&lt;' cannot be applied to
+// operands of type 'decimal' and 'double'</pre>
     <p><code>int</code> &rarr; <code>decimal</code> geht automatisch, <code>decimal</code> &harr; <code>double</code> nicht.</p>
     <p>Reihenfolge beim <code>new</code>: <b>erst base, dann eigener K&ouml;rper.</b></p>
     <p>Instanzmethode braucht ein Objekt; <code>Main</code> ist <code>static</code>.</p>
