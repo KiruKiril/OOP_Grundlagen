@@ -60,6 +60,12 @@ Punkten: K1 auf P1, K2 auf P2, K3 auf P3.
 
 ### 2. Während der Arbeit
 
+- **Vor der ersten Datei zu einer Aufgabe deren Aufgabentext lesen.** Den Satz aus dem
+  Arbeitsblatt des **aktuellen** Themas wörtlich danebenlegen und festhalten, was am Ende
+  dastehen muss: Tabelle, Code, Erklärung, Datei. Kein Muster aus dem vorigen Thema
+  übernehmen - in E2 war das Ergebnis Code, in S1 ist es bei Aufgabe 1 eine ausgefüllte
+  Tabelle. Ein Hilfsmittel, das läuft, ist kein Ergebnis. Genau so ist es in S1 Aufgabe 1
+  passiert: zuerst entstand ein Messskript, das geforderte Raster fehlte.
 - Jeden KI-Einsatz **sofort** in P2 eintragen: welcher Prompt, was er gebracht hat, was
   falsch war. Nicht erst in P3 - genau das hat in E1 bei K2 einen Punkt gekostet.
 - Jede Protokollzeile hat Datum, was gemacht wurde, Erkenntnis oder Hürde, nächster

@@ -18,19 +18,3 @@ könnten, steht es in der Zeile.
 | 7 | **Nebenläufigkeit** | `threading` und `asyncio` eingebaut, aber der **GIL** lässt in CPython nur einen Thread gleichzeitig Bytecode ausführen | Gemessen: `sys.getswitchinterval()` = 0.005 Sekunden. Doku-Glossar: «The mechanism used by the CPython interpreter to assure that only one thread executes Python bytecode at a time.» |
 | 8 | **Ökosystem & Werkzeuge** | sehr breit: PyPI als Paketquelle, `venv` für Umgebungen in der Standardbibliothek, IDE-Unterstützung in VS Code, PyCharm und Rider | Gemessen: `pip` und `venv` sind ohne Installation vorhanden. Die Einschätzung «sehr breit» ist ein Urteil, kein Messwert – belegt nur durch die Angaben im Arbeitsblatt zur Geschäftsrelevanz. |
 | 9 | **Verträge (DbC)** | kein eingebautes Design by Contract; stattdessen Guard-Klauseln und `assert` | Gemessen: `assert betrag > 0, "..."` wirft `AssertionError`. Mit `python3 -O` fällt die Prüfung ersatzlos weg, `__debug__` wird `False`. Doku: «The current code generator emits no code for an assert statement when optimization is requested at compile time.» |
-
-## Zwei Anmerkungen zu den Belegen
-
-**Zeile 8 ist die schwächste.** «Reifes Ökosystem» lässt sich nicht messen. Belegbar ist
-nur, dass `pip` und `venv` mitgeliefert werden; der Rest ist eine Einschätzung, die wir
-aus dem Arbeitsblatt übernehmen. Das sagen wir lieber, als es als Fakt hinzustellen.
-
-**Zu Zeile 7:** Gemessen haben wir nur, dass es den GIL-Umschalter gibt. Dass wirklich
-immer nur ein Thread Bytecode ausführt, stammt aus dem Doku-Glossar, nicht aus einer
-eigenen Messung.
-
-## Was hier nicht hingehört
-
-Das Vergleichsraster im Arbeitsblatt führt zusätzlich die Zeilen «Ausführung» und
-«Typisches Umfeld». Die Ausführung behandeln wir in Aufgabe 3, wo sie als eigene Aufgabe
-verlangt ist.
