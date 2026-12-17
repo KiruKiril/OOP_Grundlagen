@@ -18,3 +18,6 @@ könnten, steht es in der Zeile.
 | 7 | **Nebenläufigkeit** | `threading` und `asyncio` eingebaut, aber der **GIL** lässt in CPython nur einen Thread gleichzeitig Bytecode ausführen | Gemessen: `sys.getswitchinterval()` = 0.005 Sekunden. Doku-Glossar: «The mechanism used by the CPython interpreter to assure that only one thread executes Python bytecode at a time.» |
 | 8 | **Ökosystem & Werkzeuge** | sehr breit: PyPI als Paketquelle, `venv` für Umgebungen in der Standardbibliothek, IDE-Unterstützung in VS Code, PyCharm und Rider | Gemessen: `pip` und `venv` sind ohne Installation vorhanden. Die Einschätzung «sehr breit» ist ein Urteil, kein Messwert – belegt nur durch die Angaben im Arbeitsblatt zur Geschäftsrelevanz. |
 | 9 | **Verträge (DbC)** | kein eingebautes Design by Contract; stattdessen Guard-Klauseln und `assert` | Gemessen: `assert betrag > 0, "..."` wirft `AssertionError`. Mit `python3 -O` fällt die Prüfung ersatzlos weg, `__debug__` wird `False`. Doku: «The current code generator emits no code for an assert statement when optimization is requested at compile time.» |
+
+Die mit «Gemessen» bezeichneten Werte stammen aus `Aufgabe1_Belege.py`; Zeile 9 zeigt
+der zweite Lauf mit `python3 -O`.
