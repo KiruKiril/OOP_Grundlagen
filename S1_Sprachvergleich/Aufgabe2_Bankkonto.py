@@ -16,14 +16,6 @@ class Transaktion:
         self._betrag = betrag
         self._datum = datum
 
-    @property
-    def betrag(self):
-        return self._betrag
-
-    @property
-    def datum(self):
-        return self._datum
-
     def zeile(self):
         vorzeichen = "-" if self._betrag < 0 else "+"
 
@@ -86,11 +78,15 @@ def demo():
     print("Nach kopie.clear() im Konto noch:", konto.anzahl_transaktionen)
 
     # Belegt die beiden Wachen aus G2.
-    for versuch in (lambda: konto.abheben(10_000), lambda: konto.einzahlen(0)):
-        try:
-            versuch()
-        except Exception as fehler:
-            print(f"{type(fehler).__name__}: {fehler}")
+    try:
+        konto.abheben(10_000)
+    except RuntimeError as fehler:
+        print(f"{type(fehler).__name__}: {fehler}")
+
+    try:
+        konto.einzahlen(0)
+    except ValueError as fehler:
+        print(f"{type(fehler).__name__}: {fehler}")
 
     # Belegt, dass der Unterstrich nicht schuetzt, sondern nur warnt.
     print("Direkter Zugriff auf konto._saldo liefert:", konto._saldo)
