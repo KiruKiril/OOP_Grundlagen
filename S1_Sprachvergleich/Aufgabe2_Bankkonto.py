@@ -83,13 +83,44 @@ class Bankkonto:
         return list(self._transaktionen)
 
 
-def demo():
-    konto = Bankkonto("CH00 0000 0000 0000 1234")
-    konto.einzahlen(500)
-    konto.abheben(120)
+# Dieselbe Folge wie Aufgabe4.cs in G2, damit sich die Ausgaben vergleichen
+# lassen. C# schreibt {aktion,-10}, Python {aktion:<10}.
+def melden(aktion, rappen, ergebnis):
+    print(f"{aktion:<10}{Geld.als_text(rappen):>16}  ->  {ergebnis}")
 
-    print(f"{konto.iban}: Saldo {Geld.als_text(konto.saldo)}, "
-          f"{konto.anzahl_transaktionen} Transaktionen")
+
+def einzahlen(konto, rappen):
+    try:
+        konto.einzahlen(rappen)
+        melden("Einzahlen", rappen, Geld.als_text(konto.saldo))
+    except ValueError as fehler:
+        melden("Einzahlen", rappen, str(fehler))
+
+
+def abheben(konto, rappen):
+    try:
+        konto.abheben(rappen)
+        melden("Abheben", rappen, Geld.als_text(konto.saldo))
+    except (ValueError, RuntimeError) as fehler:
+        melden("Abheben", rappen, str(fehler))
+
+
+def demo():
+    konto = Bankkonto("CH93 XXXX XXXX XXXX 2957")
+    konto.einzahlen(100_000)
+
+    print(f"Startsaldo: {Geld.als_text(konto.saldo)}\n")
+
+    einzahlen(konto, 50_000)
+    abheben(konto, 20_000)
+    einzahlen(konto, 0)
+    einzahlen(konto, -10_000)
+    abheben(konto, -5_000)
+    abheben(konto, 9_999_900)
+
+    print(f"\nEndsaldo: {Geld.als_text(konto.saldo)}")
+
+    # Ab hier unsere eigenen Belege, die in G2 so nicht ausgegeben werden.
     for t in konto.auszug():
         print("  ", t.zeile())
 
@@ -97,17 +128,6 @@ def demo():
     kopie = konto.auszug()
     kopie.clear()
     print("Nach kopie.clear() im Konto noch:", konto.anzahl_transaktionen)
-
-    # Belegt die beiden Wachen aus G2.
-    try:
-        konto.abheben(10_000)
-    except RuntimeError as fehler:
-        print(f"{type(fehler).__name__}: {fehler}")
-
-    try:
-        konto.einzahlen(0)
-    except ValueError as fehler:
-        print(f"{type(fehler).__name__}: {fehler}")
 
     # Belegt, dass der Unterstrich nicht schuetzt, sondern nur warnt.
     print("Direkter Zugriff auf konto._saldo liefert:", konto._saldo)
