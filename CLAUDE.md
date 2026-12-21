@@ -153,6 +153,10 @@ Abgeleitet aus den Begründungen zu G1 (4/4/4), G2 (4/5/5), E1 (4/4/5) und E2 (5
 
 ## Offene Punkte
 
-- S1 (Python) und S2 sind vorbereitet, P1 je vollständig, Arbeit noch nicht begonnen.
-  S1 zuerst, weil S2 auf «deine S1-Sprache» verweist.
+- S1 ist am 21.12.2026 abgegeben (Teams-Chat mit Luca und Reto, `S1_Luca_Kiril.zip`).
+  Die Bewertung steht noch aus; sobald sie da ist, als
+  `S1_Sprachvergleich/Bewertung_Dozent_Abgabe.docx` ablegen - sie ist die Grundlage für
+  Kontrolle 2 von S2.
+- S2 ist das nächste Thema, P1 ist vollständig, die Arbeit noch nicht begonnen. S2
+  verweist auf «deine S1-Sprache», also auf Python.
 - `LB2_Test/` gehört einer anderen Sitzung und wird hier nicht angefasst.
