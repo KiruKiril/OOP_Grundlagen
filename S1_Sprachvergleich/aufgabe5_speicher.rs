@@ -3,9 +3,11 @@
 // Uebersetzen: rustc aufgabe5_speicher.rs && ./aufgabe5_speicher
 //              oder auf https://play.rust-lang.org
 //
-// ACHTUNG: Auf diesem Mac ist kein Rust installiert. Dieses Programm ist
-// geschrieben, aber noch nicht gelaufen - die Python-Seite ist gemessen,
-// diese hier nicht.
+// Gelaufen auf play.rust-lang.org (stable, Edition 2021), da auf diesem Mac
+// kein Rust installiert ist. Ausgabe:
+//   nach dem Erzeugen:      100000 lebend
+//   nach dem Block:         0 lebend  (Ownership, ohne Sammler)
+//   verbrauchen() zaehlte 3, danach 0 lebend
 
 use std::sync::atomic::{AtomicUsize, Ordering};
 
@@ -51,8 +53,9 @@ fn main() {
     let anzahl = verbrauchen(haufen);
     println!("verbrauchen() zaehlte {}, danach {} lebend", anzahl, lebend());
 
-    // Diese Zeile liesse sich nicht uebersetzen: haufen gehoert jetzt
-    // verbrauchen() und ist hier nicht mehr gueltig.
+    // Diese Zeile uebersetzt nicht: haufen gehoert jetzt verbrauchen() und ist
+    // hier nicht mehr gueltig. Nachgemessen auf dem Playground, der Compiler
+    // meldet: error[E0382]: borrow of moved value: `haufen`
     // println!("{}", haufen.len());
 
     // Einen Zyklus wie in Python kann man hier nicht nebenbei bauen: zwei

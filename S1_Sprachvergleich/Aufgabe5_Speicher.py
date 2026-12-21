@@ -68,9 +68,10 @@ if __name__ == "__main__":
 # Welche Regeln fallen in Python weg?
 #
 # 1) Eigentum. In Rust gehoert ein Wert einer Stelle. Uebergibt man ihn weiter,
-#    ist er am Ursprungsort nicht mehr gueltig - in aufgabe5_speicher.rs ist
-#    genau diese Zeile auskommentiert. In Python teilen sich beliebig viele
-#    Namen dasselbe Objekt.
+#    ist er am Ursprungsort nicht mehr gueltig: Laesst man die auskommentierte
+#    Zeile in aufgabe5_speicher.rs stehen, bricht die Uebersetzung ab mit
+#    error[E0382]: borrow of moved value: `haufen`. In Python teilen sich
+#    beliebig viele Namen dasselbe Objekt, und niemand fragt nach.
 # 2) Ausleihen. Wer in Rust nur lesen will, leiht sich eine Referenz, und es
 #    darf entweder viele lesende oder eine schreibende geben, nie beides.
 # 3) Lebensdauer. Eine Referenz darf ihren Wert nicht ueberleben; der Compiler
