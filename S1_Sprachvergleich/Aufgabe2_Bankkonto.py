@@ -3,11 +3,21 @@
 Original: G2_Luca_Kiril/Konto/Bankkonto.cs und Transaktion.cs
 Aufruf:   python3 Aufgabe2_Bankkonto.py
 
-Die Hilfsklasse Geld aus G2 lassen wir weg, sie formatiert nur Betraege und
-traegt zum Sprachvergleich nichts bei.
+Betraege sind wie in G2 ganze Rappen; 100 Rappen sind ein Franken.
 """
 
 from datetime import datetime
+from decimal import Decimal
+
+
+class Geld:
+    # C#: internal class Geld mit public static string AlsText(int rappen).
+    # Statisch heisst in Python @staticmethod. C# rechnet mit 100m (decimal),
+    # damit keine Rundungsfehler entstehen - das Gegenstueck dazu ist Decimal,
+    # nicht float.
+    @staticmethod
+    def als_text(rappen):
+        return f"{Decimal(rappen) / 100:.2f} CHF"
 
 
 class Transaktion:
@@ -16,10 +26,18 @@ class Transaktion:
         self._betrag = betrag
         self._datum = datum
 
-    def zeile(self):
-        vorzeichen = "-" if self._betrag < 0 else "+"
+    @property
+    def betrag(self):
+        return self._betrag
 
-        return f"{self._datum:%d.%m.%Y}  {vorzeichen} {abs(self._betrag):>8}"
+    @property
+    def datum(self):
+        return self._datum
+
+    def zeile(self):
+        vorzeichen = "-" if self.betrag < 0 else "+"
+
+        return f"{self.datum:%d.%m.%Y}  {vorzeichen} {Geld.als_text(abs(self.betrag)):>12}"
 
 
 class Bankkonto:
@@ -41,6 +59,9 @@ class Bankkonto:
     def anzahl_transaktionen(self):
         return len(self._transaktionen)
 
+    # Die Ausnahmetypen sind umgedeutet: Python kennt weder
+    # ArgumentOutOfRangeException noch InvalidOperationException. Ein falsches
+    # Argument meldet hier ValueError, ein unzulaessiger Zustand RuntimeError.
     def einzahlen(self, betrag, datum=None):
         if betrag <= 0:
             raise ValueError("Der Betrag muss positiv sein.")
@@ -67,7 +88,7 @@ def demo():
     konto.einzahlen(500)
     konto.abheben(120)
 
-    print(f"{konto.iban}: Saldo {konto.saldo}, "
+    print(f"{konto.iban}: Saldo {Geld.als_text(konto.saldo)}, "
           f"{konto.anzahl_transaktionen} Transaktionen")
     for t in konto.auszug():
         print("  ", t.zeile())
